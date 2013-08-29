@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -59,6 +59,9 @@ I sat down last year with a librarian and a volunteer at the [Open Classroom cha
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.0.1 =
+* fixed bug that displayed in/out of stock on all pages (thanks Digital Mosquito for reporting it)
 
 = 1.0 =
 * initial release

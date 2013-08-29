@@ -68,6 +68,11 @@ function book_review_taxonomy_check() {
 function filter_book_review_single( $content ) {
 	global $post;
 
+	$awards = null;
+	$meta = null;
+	$postmeta = null;
+	$options = get_option( 'book_reviews_settings', book_reviews_option_defaults() );
+
 		// check for awards
 		if ( has_term('','awards') ) {
 			$awards = '<div class="awards post-data alignleft">';
@@ -105,14 +110,16 @@ function filter_book_review_single( $content ) {
 		$meta .= sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
 		$meta .= '<span><br />';
 	}
-	if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
-		$meta .= '<span class="in-stock">';
-		$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
-		$meta .= '</span>';
-	} else {
-		$meta .= '<span class="out-of-stock">';
-		$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
-		$meta .= '</span>';
+	if ( !empty($options['stock']) ) {
+		if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
+			$meta .= '<span class="in-stock">';
+			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
+			$meta .= '</span>';
+		} else {
+			$meta .= '<span class="out-of-stock">';
+			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
+			$meta .= '</span>';
+		}
 	}
 	$meta .= '</div>';
 
@@ -144,6 +151,8 @@ function filter_book_review_single( $content ) {
 function filter_book_review_excerpt( $content ) {
 	global $post;
 
+	$meta = null;
+	$postmeta = null;
 	$meta = '<div class="post-meta">';
 	if ( has_term('','rating') ) {
 		$rating = get_rating();
@@ -169,14 +178,16 @@ function filter_book_review_excerpt( $content ) {
 		$meta .= sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
 		$meta .= '<span><br />';
 	}
-	if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
-		$meta .= '<span class="in-stock">';
-		$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
-		$meta .= '</span>';
-	} else {
-		$meta .= '<span class="out-of-stock">';
-		$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
-		$meta .= '</span>';
+	if ( !empty($options['stock']) ) {
+		if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
+			$meta .= '<span class="in-stock">';
+			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
+			$meta .= '</span>';
+		} else {
+			$meta .= '<span class="out-of-stock">';
+			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
+			$meta .= '</span>';
+		}
 	}
 	$meta .= '</div>';
 
