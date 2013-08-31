@@ -12,8 +12,6 @@
 /**
  * Plugin class.
  *
- * TODO: Rename this class to a proper name for your plugin.
- *
  * @package Book_Reviews
  * @author  Chris Reynolds <hello@chrisreynolds.io>
  */

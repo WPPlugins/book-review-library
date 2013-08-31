@@ -139,7 +139,11 @@ function filter_book_review_single( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	return $awards . $content . $meta . $postmeta;
+	if ( in_the_loop() ) : // only do this if we're in the loop
+		return $awards . $content . $meta . $postmeta;
+	else : // otherwise, don't do anything
+		return $content;
+	endif;
 }
 
 /**
@@ -207,7 +211,11 @@ function filter_book_review_excerpt( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	return $content . $meta . $postmeta;
+	if ( in_the_loop() ) : // only do this if we're in the loop
+		return $content . $meta . $postmeta;
+	else : // otherwise, don't do anything
+		return $content;
+	endif;
 }
 
 /**
