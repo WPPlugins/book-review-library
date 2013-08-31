@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -59,6 +59,9 @@ I sat down last year with a librarian and a volunteer at the [Open Classroom cha
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.0.3 =
+* fixes layout issues caused by `float: left` on the book covers.
 
 = 1.0.2 =
 * runs a check on the_excerpt and the_content filters to make sure those are being called in a loop. If not, they don't apply. This prevents issues in formatting if those template tags are being used inside an HTML tag.

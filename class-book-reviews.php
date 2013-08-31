@@ -277,6 +277,7 @@ class Book_Reviews {
 	 */
 	public function enqueue_styles() {
 		wp_enqueue_style( $this->plugin_slug . '-genericons', plugins_url( 'genericons/genericons.css', __FILE__ ), array(), $this->version );
+		wp_enqueue_style( $this->plugin_slug . '-public', plugins_url( 'css/public.css', __FILE__ ), array(), $this->version );
 	}
 
 	/**
@@ -1302,66 +1303,68 @@ class Book_Reviews {
 		$query = new WP_Query( $args );
 
 		if ( $query->have_posts() ) : while ( $query->have_posts() ) : $query->the_post(); ?>
-		<?php if ( has_term('','book-author') ) {
-			echo sprintf( __('%s %s by %s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>', get_book_author() ) . '</h4>';
-		} else {
-			echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
-		} ?>
-
-		<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
-			<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" >
-				<?php the_post_thumbnail('thumbnail', array('class' => 'alignleft')); ?>
-			</a>
-		<?php } ?>
-
-		<div class="post-meta">
-			<?php if ( has_term('','rating') ) {
-				$rating = get_rating();
-				if ( $rating == 'zero' )
-					$rating = '0';
-				$rating_arr = get_term_by( 'name', $rating, 'rating' );
-				$star_slug = $rating_arr->slug;
-				$rating_string = '<a href="' . home_url() . '/?rating=' . $star_slug . '/">' . get_rating_stars() . '</a>';
-				echo '<span class="rating">';
-				echo $rating_string;
-				echo '</span><br />';
-			}
-			if ( has_term('','review-author') && is_singular( 'book-review' ) ) {
-				$rev_auth = get_term_by( 'name', get_review_author(), 'review-author' );
-				$rev_auth_slug = $rev_auth->slug;
-				$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
-				echo '<span class="author">';
-				echo sprintf( 'Review by %s', $author_string );
-				echo '</span><br />';
-			}
-			if ( has_term('', 'reading-level' ) ) {
-				echo '<span class="reading-level">';
-				echo sprintf( __('Reading Level: %s'), get_reading_level() );
-				echo '<span><br />';
-			}
-			if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
-				echo '<span class="in-stock">';
-				_e( 'This book is <strong>in stock</strong>' );
-				echo '</span>';
+		<div class="book-review" id="book-review-<?php echo get_the_ID(); ?>">
+			<?php if ( has_term('','book-author') ) {
+				echo sprintf( __('%s %s by %s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>', get_book_author() ) . '</h4>';
 			} else {
-				echo '<span class="out-of-stock">';
-				_e( 'This book is <strong>currently checked out</strong>' );
-				echo '</span>';
+				echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
 			} ?>
-		</div>
-		<div class="post-data">
-			<?php if ( has_term('','genre') ) { ?>
-				<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s' ), get_genres()); ?></span><br />
+
+			<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
+				<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" >
+					<?php the_post_thumbnail('thumbnail', array('class' => 'alignleft')); ?>
+				</a>
 			<?php } ?>
-			<?php if ( has_term('','series') ) { ?>
-				<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ' ), get_series()); ?></span>
-			<?php } ?>
-			<?php if ( has_term('','subject') ) { ?>
-				<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s'), get_subjects() ); ?></span><br />
-			<?php } ?>
-			<?php if ( has_term('','illustrator') ) { ?>
-				<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s'), get_illustrator() ); ?></span>
-			<?php } ?>
+
+			<div class="post-meta">
+				<?php if ( has_term('','rating') ) {
+					$rating = get_rating();
+					if ( $rating == 'zero' )
+						$rating = '0';
+					$rating_arr = get_term_by( 'name', $rating, 'rating' );
+					$star_slug = $rating_arr->slug;
+					$rating_string = '<a href="' . home_url() . '/?rating=' . $star_slug . '/">' . get_rating_stars() . '</a>';
+					echo '<span class="rating">';
+					echo $rating_string;
+					echo '</span><br />';
+				}
+				if ( has_term('','review-author') && is_singular( 'book-review' ) ) {
+					$rev_auth = get_term_by( 'name', get_review_author(), 'review-author' );
+					$rev_auth_slug = $rev_auth->slug;
+					$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
+					echo '<span class="author">';
+					echo sprintf( 'Review by %s', $author_string );
+					echo '</span><br />';
+				}
+				if ( has_term('', 'reading-level' ) ) {
+					echo '<span class="reading-level">';
+					echo sprintf( __('Reading Level: %s'), get_reading_level() );
+					echo '<span><br />';
+				}
+				if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
+					echo '<span class="in-stock">';
+					_e( 'This book is <strong>in stock</strong>' );
+					echo '</span>';
+				} else {
+					echo '<span class="out-of-stock">';
+					_e( 'This book is <strong>currently checked out</strong>' );
+					echo '</span>';
+				} ?>
+			</div>
+			<div class="post-data">
+				<?php if ( has_term('','genre') ) { ?>
+					<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s' ), get_genres()); ?></span><br />
+				<?php } ?>
+				<?php if ( has_term('','series') ) { ?>
+					<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ' ), get_series()); ?></span>
+				<?php } ?>
+				<?php if ( has_term('','subject') ) { ?>
+					<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s'), get_subjects() ); ?></span><br />
+				<?php } ?>
+				<?php if ( has_term('','illustrator') ) { ?>
+					<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s'), get_illustrator() ); ?></span>
+				<?php } ?>
+			</div>
 		</div>
 		<?php
 		endwhile; endif;
