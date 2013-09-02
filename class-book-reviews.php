@@ -1282,6 +1282,14 @@ class Book_Reviews {
 	 * @since 	1.0.0
 	 */
 	public function create_shortcode( $atts ) {
+		global $is_book_review_shortcode;
+
+		$is_book_review_shortcode = true;
+
+		include_once(BOOK_REVIEWS_FUNC);
+		$defaults = book_reviews_option_defaults();
+		$options = get_option( 'book_reviews_settings', $defaults );
+
 		extract(shortcode_atts( array(
 			'count' => '-1',
 			'covers' => true
@@ -1304,7 +1312,7 @@ class Book_Reviews {
 
 		if ( $query->have_posts() ) : while ( $query->have_posts() ) : $query->the_post(); ?>
 		<div class="book-review" id="book-review-<?php echo get_the_ID(); ?>">
-			<?php if ( has_term('','book-author') ) {
+			<?php if ( has_term('','book-author') && ( isset($options['title-filter']) && $options['title-filter'] ) ) {
 				echo sprintf( __('%s %s by %s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>', get_book_author() ) . '</h4>';
 			} else {
 				echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
@@ -1333,36 +1341,41 @@ class Book_Reviews {
 					$rev_auth_slug = $rev_auth->slug;
 					$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
 					echo '<span class="author">';
-					echo sprintf( 'Review by %s', $author_string );
+					echo sprintf( __('Review by %s', 'book-review'), $author_string );
 					echo '</span><br />';
 				}
 				if ( has_term('', 'reading-level' ) ) {
 					echo '<span class="reading-level">';
-					echo sprintf( __('Reading Level: %s'), get_reading_level() );
+					echo sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
 					echo '<span><br />';
 				}
-				if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
-					echo '<span class="in-stock">';
-					_e( 'This book is <strong>in stock</strong>' );
-					echo '</span>';
-				} else {
-					echo '<span class="out-of-stock">';
-					_e( 'This book is <strong>currently checked out</strong>' );
-					echo '</span>';
+				if ( isset($options['stock']) && $options['stock'] ) {
+					if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
+						echo '<span class="in-stock">';
+						_e( 'This book is <strong>in stock</strong>', 'book-review' );
+						echo '</span>';
+					} else {
+						echo '<span class="out-of-stock">';
+						_e( 'This book is <strong>currently checked out</strong>', 'book-review' );
+						echo '</span>';
+					}
 				} ?>
 			</div>
 			<div class="post-data">
+				<?php if ( isset($options['title-filter']) && !$options['title-filter']  && has_term('', 'book-author') ) { ?>
+					<span class="book-author"><?php echo sprintf( __( '<strong>Author:</strong> %s', 'book-review' ), get_book_author() ); ?></span><br />
+				<?php } ?>
 				<?php if ( has_term('','genre') ) { ?>
-					<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s' ), get_genres()); ?></span><br />
+					<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()); ?></span><br />
 				<?php } ?>
 				<?php if ( has_term('','series') ) { ?>
-					<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ' ), get_series()); ?></span>
+					<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review' ), get_series()); ?></span>
 				<?php } ?>
 				<?php if ( has_term('','subject') ) { ?>
-					<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s'), get_subjects() ); ?></span><br />
+					<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review'), get_subjects() ); ?></span><br />
 				<?php } ?>
 				<?php if ( has_term('','illustrator') ) { ?>
-					<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s'), get_illustrator() ); ?></span>
+					<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s', 'book-review'), get_illustrator() ); ?></span>
 				<?php } ?>
 			</div>
 		</div>

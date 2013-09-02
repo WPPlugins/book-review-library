@@ -10,7 +10,7 @@
  * Plugin Name: Book Review Library
  * Plugin URI:  http://museumthemes.com/book-review-library/
  * Description: A book cataloguing and review system designed with bookophiles and librarians in mind.
- * Version:     1.0.3
+ * Version:     1.1.0
  * Author:      Chris Reynolds
  * Author URI:  http://chrisreynolds.io
  * License:     GPL3
@@ -23,6 +23,8 @@ if ( ! defined( 'WPINC' ) ) {
 }
 define( 'BOOK_REVIEWS_FUNC', plugin_dir_path( __FILE__ ) . 'inc/func.php' );
 define( 'BOOK_REVIEWS_WIDGETS', plugin_dir_path( __FILE__ ) . 'inc/widgets.php' );
+
+$is_book_review_shortcode = false;
 
 require_once( plugin_dir_path( __FILE__ ) . 'class-book-reviews.php' );
 

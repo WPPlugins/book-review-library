@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -42,6 +42,12 @@ I sat down last year with a librarian and a volunteer at the [Open Classroom cha
 
 [Ask some!](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/)
 
+= I have HTML displaying at the top of my page/next to the book cover/somewhere else. How do I get rid of this? =
+This is most likely because your theme is using `the_title` in a link or somewhere else. This plugin adds a filter to `the_title` to display the book's author. To prevent this behavior (and fix your problem), go to the Options page in the Book Reviews menu and disable "Display author with title". The author will no longer display with the book title and will, instead, be displayed with the genre information.
+
+= I get a 404 error when I try to view a book review. =
+Go to Permalinks in the General Settings and just re-save your settings. This will update your .htaccess file and should resolve the problem.
+
 == Screenshots ==
 
 1. Add new screen
@@ -59,6 +65,12 @@ I sat down last year with a librarian and a volunteer at the [Open Classroom cha
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.1.0 =
+* adds option to disable the author in the book title (fixes formatting/html issue for themes that use the_title in `<a>` tags)
+* fixed some i18n issues
+* fixed "in stock" tag displaying in the shortcode when stock option was disabled
+* fixed an issue that ran the content filter on pages using the book review shortcode
 
 = 1.0.3 =
 * fixes layout issues caused by `float: left` on the book covers.

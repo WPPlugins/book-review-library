@@ -19,12 +19,19 @@ add_action( 'init', 'book_review_taxonomy_check' );
  *
  * @since 	1.0.0
  */
-function book_review_archive_check() {
+function book_review_archive_check() {;
+
 	$archive = locate_template( 'archive-book-review.php' );
 	if ( empty($archive) ) {
+		include_once(BOOK_REVIEWS_FUNC);
+		$defaults = book_reviews_option_defaults();
+		$options = get_option( 'book_reviews_settings', $defaults );
 		// archive template for book reviews not found, so do this...
-		add_filter( 'the_title', 'filter_book_review_title', 20 );
-		add_filter( 'the_content', 'filter_book_review_single', 20 );
+		if ( isset($options['title-filter']) && $options['title-filter'] ) { // check if we're filtering the title
+			add_filter( 'the_title', 'filter_book_review_title', 20 );
+		}
+
+			add_filter( 'the_content', 'filter_book_review_single', 20 );
 		add_filter( 'get_the_excerpt', 'filter_book_review_excerpt', 20 );
 	}
 }
@@ -34,12 +41,18 @@ function book_review_archive_check() {
  *
  * @since 	1.0.0
  */
-function book_review_single_check() {
+function book_review_single_check() {;
+
 	$single = locate_template( 'single-book-review.php' );
 	if ( empty($single) ) {
+		include_once(BOOK_REVIEWS_FUNC);
+		$defaults = book_reviews_option_defaults();
+		$options = get_option( 'book_reviews_settings', $defaults );
 		// single template for book reviews not found, so do this...
-		add_filter( 'the_title', 'filter_book_review_title', 20 );
-		add_filter( 'the_content', 'filter_book_review_single', 20 );
+		if ( $options['title-filter'] ) // check if we're filtering the title
+			add_filter( 'the_title', 'filter_book_review_title', 20 );
+
+			add_filter( 'the_content', 'filter_book_review_single', 20 );
 	}
 }
 
@@ -49,12 +62,18 @@ function book_review_single_check() {
  *
  * @since 	1.0.0
  */
-function book_review_taxonomy_check() {
+function book_review_taxonomy_check() {;
+
 	$taxonomy = locate_template( 'taxonomy.php' );
 	if ( empty($taxonomy) ) {
+		include_once(BOOK_REVIEWS_FUNC);
+		$defaults = book_reviews_option_defaults();
+		$options = get_option( 'book_reviews_settings', $defaults );
 		// this actually makes it work better for tax archives if a taxonomy.php *doesn't* exist than if it does...maybe...
-		add_filter( 'the_title', 'filter_book_review_title', 20 );
-		add_filter( 'the_content', 'filter_book_review_single', 20 );
+		if ( $options['title-filter'] ) // check if we're filtering the title
+			add_filter( 'the_title', 'filter_book_review_title', 20 );
+
+			add_filter( 'the_content', 'filter_book_review_single', 20 );
 		add_filter( 'get_the_excerpt', 'filter_book_review_excerpt', 20 );
 	}
 }
@@ -66,11 +85,12 @@ function book_review_taxonomy_check() {
  * @since 	1.0.0
  */
 function filter_book_review_single( $content ) {
-	global $post;
+	global $post, $is_book_review_shortcode;
 
 	$awards = null;
 	$meta = null;
 	$postmeta = null;
+	include_once(BOOK_REVIEWS_FUNC);
 	$options = get_option( 'book_reviews_settings', book_reviews_option_defaults() );
 
 		// check for awards
@@ -125,6 +145,12 @@ function filter_book_review_single( $content ) {
 
 	$postmeta = '<hr />';
 	$postmeta .= '<div class="post-data">';
+	if ( isset( $options['title-filter'] ) && !$options['title-filter'] && has_term('', 'book-author') ) {
+		$postmeta .= '<span class="book-author">';
+		$postmeta .= '<strong>' . __( 'Author:', 'book-review' ) . '</strong>&nbsp;';
+		$postmeta .= get_book_author();
+		$postmeta .= '</span><br />';
+	}
 	if ( has_term('','genre') ) {
 		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()) . '</span><br />';
 	}
@@ -139,7 +165,7 @@ function filter_book_review_single( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	if ( in_the_loop() ) : // only do this if we're in the loop
+	if ( in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
 		return $awards . $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;
@@ -153,10 +179,13 @@ function filter_book_review_single( $content ) {
  * @since 	1.0.0
  */
 function filter_book_review_excerpt( $content ) {
-	global $post;
+	global $post, $is_book_review_shortcode;
 
 	$meta = null;
 	$postmeta = null;
+	include_once(BOOK_REVIEWS_FUNC);
+	$options = get_option( 'book_reviews_settings', book_reviews_option_defaults() );
+
 	$meta = '<div class="post-meta">';
 	if ( has_term('','rating') ) {
 		$rating = get_rating();
@@ -197,6 +226,12 @@ function filter_book_review_excerpt( $content ) {
 
 	$postmeta = '<hr />';
 	$postmeta .= '<div class="post-data">';
+	if ( isset( $options['title-filter'] ) && !$options['title-filter'] && has_term('', 'book-author') ) {
+		$postmeta .= '<span class="book-author">';
+		$postmeta .= '<strong>' . __( 'Author:', 'book-review' ) . '</strong>&nbsp;';
+		$postmeta .= get_book_author();
+		$postmeta .= '</span><br />';
+	}
 	if ( has_term('','genre') ) {
 		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()) . '</span><br />';
 	}
@@ -211,7 +246,7 @@ function filter_book_review_excerpt( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	if ( in_the_loop() ) : // only do this if we're in the loop
+	if ( in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
 		return $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;

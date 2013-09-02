@@ -234,6 +234,34 @@ function book_reviews_stock() {
 }
 
 /**
+ * Author in title option
+ * enables/disables the_title filter for author
+ *
+ * @since 1.1.0
+ */
+function book_reviews_title() {
+	include_once(BOOK_REVIEWS_FUNC);
+	$defaults = book_reviews_option_defaults();
+	$options = get_option( 'book_reviews_settings', $defaults );
+	?>
+	<tr valign="top"><th scope="row"><?php _e( 'Display author with title', 'book-review' ); ?></th>
+		<td>
+			<select name="book_reviews_settings[title-filter]" id="title-filter">
+			<?php
+				$selected = $options['title-filter'];
+				foreach ( book_reviews_true_false() as $option ) {
+					$label = $option['label'];
+					$value = $option['value'];
+					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
+				} ?>
+			</select><br />
+			<label class="description" for="book_reviews_settings[title-filter]"><?php _e( 'This disables the "by {Author Name}" link next to the book title. Disable this if getting HTML/formatting issues in your theme.', 'book-review' ); ?></label>
+		</td>
+	</tr>
+	<?php
+}
+
+/**
  * DO ALL THE THINGS!
  *
  * @since 	1.0.0
@@ -252,5 +280,6 @@ function book_reviews_do_options() {
 	book_reviews_series();
 	book_reviews_rating();
 	book_reviews_stock();
+	book_reviews_title();
 	echo $options_after;
 }
