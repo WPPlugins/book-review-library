@@ -24,7 +24,7 @@ class Book_Reviews {
 	 *
 	 * @var     string
 	 */
-	protected $version = '1.0.0';
+	protected $version = '1.2.1';
 
 	/**
 	 * Unique identifier for your plugin.
@@ -962,18 +962,37 @@ class Book_Reviews {
 	 * @return 	$columns
 	 */
 	public function edit_book_review_columns( $columns ) {
-		$columns = array(
+		$default_columns = array(
 			'cb' => '<input type="checkbox" />',
 			'title' => __( 'Title', 'book-review' ),
 			'book_author' => __( 'Author', 'book-review' ),
 			'genre' => __( 'Genre', 'book-review' ),
-			'series' => __( 'Series', 'book-review' ),
-			'illustrator' => __( 'Illustrator', 'book-review' ),
-			'subjects' => __( 'Subjects', 'book-review' ),
-			'reading_level' => __( 'Reading Level', 'book-review' ),
-			'awards' => __( 'Awards', 'book-review' ),
-			'rating' => __( 'Rating', 'book-review' )
 		);
+		$series_column = array();
+		if ( taxonomy_exists( 'series' ) ) {
+			$series_column = array( 'series' => __( 'Series', 'book-review' ) );
+		}
+		$illustrator_column = array();
+		if ( taxonomy_exists( 'illustrator' ) ) {
+			$illustrator_column = array( 'illustrator' => __( 'Illustrator', 'book-review' ) );
+		}
+		$subject_column = array();
+		if ( taxonomy_exists( 'subject' ) ) {
+			$subject_column = array( 'subjects' => __( 'Subjects', 'book-review' ) );
+		}
+		$reading_level_column = array();
+		if ( taxonomy_exists( 'reading-level' ) ) {
+			$reading_level_column = array( 'reading_level' => __( 'Reading Level', 'book-review' ) );
+		}
+		$awards_column = array();
+		if ( taxonomy_exists( 'awards' ) ) {
+			$awards_column = array( 'awards' => __( 'Awards', 'book-review' ) );
+		}
+		$rating_column = array();
+		if ( taxonomy_exists( 'rating' ) ) {
+			$rating_column = array( 'rating' => __( 'Rating', 'book-review' ) );
+		}
+		$columns = array_merge($default_columns, $series_column, $illustrator_column, $subject_column, $reading_level_column, $awards_column, $rating_column);
 
 		return $columns;
 	}
@@ -1203,6 +1222,9 @@ class Book_Reviews {
 						}
 						elseif ( $term->name == '1' ) {
 							$rating = '<div class="genericon genericon-star"></div>';
+						}
+						else {
+							$rating = _e( 'No rating found', 'book-review' );
 						}
 						$out[] = sprintf( '<a href="%s">%s</a>',
 						esc_url( add_query_arg( array( 'post_type' => $post->post_type, 'rating' => $term->slug ), 'edit.php' ) ),

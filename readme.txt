@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,9 @@ Go to Permalinks in the General Settings and just re-save your settings. This wi
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.2.1 =
+* Enabling/disabling some options now affect columns in the book review list
 
 = 1.2.0 =
 * adds optional support for comments on book reviews
