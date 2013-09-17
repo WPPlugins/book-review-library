@@ -438,7 +438,8 @@ function book_reviews_option_defaults() {
 		'rating' => false,
 		'stock' => false,
 		'roles' => false,
-		'title-filter' => true
+		'title-filter' => true,
+		'comments' => false
 	);
 	return $defaults;
 }

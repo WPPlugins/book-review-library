@@ -262,6 +262,34 @@ function book_reviews_title() {
 }
 
 /**
+ * Comments option
+ * enables/disables comments on book review posts
+ *
+ * @since 1.2.0
+ */
+function book_reviews_comments() {
+	include_once(BOOK_REVIEWS_FUNC);
+	$defaults = book_reviews_option_defaults();
+	$options = get_option( 'book_reviews_settings', $defaults );
+	?>
+	<tr valign="top"><th scope="row"><?php _e( 'Comments on book reviews', 'book-review' ); ?></th>
+		<td>
+			<select name="book_reviews_settings[comments]" id="comments">
+			<?php
+				$selected = $options['comments'];
+				foreach ( book_reviews_true_false() as $option ) {
+					$label = $option['label'];
+					$value = $option['value'];
+					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
+				} ?>
+			</select><br />
+			<label class="description" for="book_reviews_settings[comments]"><?php _e( 'If enabled, allows visitors to comment on book reviews.', 'book-review' ); ?></label>
+		</td>
+	</tr>
+	<?php
+}
+
+/**
  * DO ALL THE THINGS!
  *
  * @since 	1.0.0
@@ -281,5 +309,6 @@ function book_reviews_do_options() {
 	book_reviews_rating();
 	book_reviews_stock();
 	book_reviews_title();
+	book_reviews_comments();
 	echo $options_after;
 }

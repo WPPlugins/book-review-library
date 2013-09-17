@@ -314,6 +314,15 @@ class Book_Reviews {
 	 * @since 	1.0.0
 	 */
 	public function register_post_type_book_review() {
+		include_once(BOOK_REVIEWS_FUNC);
+		$defaults = book_reviews_option_defaults();
+		$options = get_option( 'book_reviews_settings', $defaults );
+		if ( isset($options['comments']) && $options['comments'] ) {
+			$supports = array( 'title', 'editor', 'author', 'thumbnail', 'revisions', 'comments' );
+		} else {
+			$supports = array( 'title', 'editor', 'author', 'thumbnail', 'revisions' );
+		}
+
 		$capabilities = array(
 			'publish_posts' => 'publish_book-reviews',
 			'edit_posts' => 'edit_book-reviews',
@@ -338,7 +347,7 @@ class Book_Reviews {
 		$args = array('labels' => $labels,
 			'hierarchical' => false,
 			'description' => 'Book Review',
-			'supports' => array( 'title', 'editor', 'author', 'thumbnail', 'revisions' ),
+			'supports' => $supports,
 			'taxonomies' => array( 'genre', 'review-author' ),
 			'public' => true,
 			'show_ui' => true,
