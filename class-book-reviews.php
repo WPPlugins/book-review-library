@@ -919,7 +919,7 @@ class Book_Reviews {
 		if ( isset($options['awards']) && ($options['awards'] == true) ) {
 			echo '<div class="award-image-upload">';
 			echo '<label for-"award-image-upload"><strong>' . __( 'Upload Award Image', 'book-review' ) . '</strong></label><br />';
-			echo '<input style="width: 55%;" id="award-image" class="award-image" name="award_image" value="' . get_post_meta($post->ID, 'award_image', true) . '" type="text" /> <input id="upload_file_image_button" type="button" class="upload_button button button-primary" value="Upload Image" />';
+			echo '<input style="width: 55%;" id="award_image" class="award_image" name="award_image" value="' . get_post_meta($post->ID, 'award_image', true) . '" type="text" /> <input id="upload_file_image_button" type="button" class="upload_button button button-primary" value="Upload Image" />';
 			echo '</div>';
 		}
 	}
@@ -1322,17 +1322,19 @@ class Book_Reviews {
 		$options = get_option( 'book_reviews_settings', $defaults );
 
 		extract(shortcode_atts( array(
-			'count' => '-1',
+			'count' => '',
 			'covers' => true,
 			'order_by' => 'date_added' // author, title, date added (default)
 		), $atts ));
 
-		$count = null;
 		$covers = null;
 		$book_author = null;
 
-		if ( isset($atts['count']) )
+		if ( isset($atts['count']) ) {
 			$count = $atts['count'];
+		} else {
+			$count = -1;
+		}
 		if ( isset($atts['covers']) ) {
 			$covers = $atts['covers'];
 		} else {

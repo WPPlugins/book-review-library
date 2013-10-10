@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.3
+Stable tag: 1.3.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -80,6 +80,9 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.3.1 =
+* fixes "this book is currently checked out" that displays on non-book posts
 
 = 1.3 =
 * added new shortcode parameter `order_by` -- accepted arguments are 'title', 'date_added' (default), and 'author'. See Frequently Asked Questions for more information about sorting by author.

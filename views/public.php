@@ -93,16 +93,16 @@ function filter_book_review_single( $content ) {
 	include_once(BOOK_REVIEWS_FUNC);
 	$options = get_option( 'book_reviews_settings', book_reviews_option_defaults() );
 
-		// check for awards
-		if ( has_term('','awards') ) {
-			$awards = '<div class="awards post-data alignleft">';
-			if ( get_post_meta( $post->ID, 'award_image', true ) ) {
-				$awards .= '<img src="' . get_post_meta( $post->ID, 'award_image', true ) . '" alt="' . wp_strip_all_tags(get_the_title()) . '" class="aligncenter" /><br />';
-			}
-			$awards .= '<ul>';
-			$awards .= get_awards('<li>','</li>');
-			$awards .= '</ul>';
-			$awards .= '</div>';
+	// check for awards
+	if ( has_term('','awards') ) {
+		$awards = '<div class="awards post-data alignleft">';
+		if ( get_post_meta( $post->ID, 'award_image', true ) ) {
+			$awards .= '<img src="' . get_post_meta( $post->ID, 'award_image', true ) . '" alt="' . wp_strip_all_tags(get_the_title()) . '" class="aligncenter" /><br />';
+		}
+		$awards .= '<ul>';
+		$awards .= get_awards('<li>','</li>');
+		$awards .= '</ul>';
+		$awards .= '</div>';
 	}
 
 	$meta = '<div class="post-meta">';
@@ -165,7 +165,7 @@ function filter_book_review_single( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	if ( in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
+	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
 		return $awards . $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;
