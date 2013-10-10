@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.2.1
+Stable tag: 1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,6 +48,21 @@ This is most likely because your theme is using `the_title` in a link or somewhe
 = I get a 404 error when I try to view a book review. =
 Go to Permalinks in the General Settings and just re-save your settings. This will update your .htaccess file and should resolve the problem.
 
+= I have *xxxx* problem when I sort by author... =
+Here are the known issues with sorting by author. Unfortunately, at this time, there isn't much that can be done about most of them because sorting by author is kind of a hack...
+
+**Books with multiple authors display multiple times in the list.**
+
+Reason: This is because we're doing a separate loop through all the books for each author. When it sees that book with multiple authors again, it will add that as a separate entry.
+
+Workaround: If you have one book that has multiple authors, the easiest solution is to add them as a *single* author, e.g. "Brad Williams Ozh Richard and Justin Tadlock" -- that way the book will only have a single "author" term associated with it.
+
+**When I sort by author, it's sorting by their *first name*, not their *last name*.**
+
+Reason: This is because each author is entered into the database as a "term", similar to a category. So, while I can make sure that "Orange" comes after "Apple" I can't do anything about "Orange Mackenzie" coming after "Apple Smith" programmatically, because if I tried to feed "Smith, Apple" back into the loop that's being done to pull up the list of books, "Smith, Apple" wouldn't match any entries and no results would be found.
+
+Workaround: If you must have books sorted by author *last name*, you can add the authors last name first, e.g. "Williams Brad".
+
 == Screenshots ==
 
 1. Add new screen
@@ -65,6 +80,9 @@ Go to Permalinks in the General Settings and just re-save your settings. This wi
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.3 =
+* added new shortcode parameter `order_by` -- accepted arguments are 'title', 'date_added' (default), and 'author'. See Frequently Asked Questions for more information about sorting by author.
 
 = 1.2.1 =
 * Enabling/disabling some options now affect columns in the book review list
