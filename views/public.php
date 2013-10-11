@@ -246,7 +246,7 @@ function filter_book_review_excerpt( $content ) {
 	}
 	$postmeta .= '</div>';
 
-	if ( in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
+	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
 		return $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;
