@@ -136,37 +136,43 @@ class Book_Reviews {
 		) );
 
 		// add book-reviews caps to authors
-		$role = get_role( 'author' );
-		$role->add_cap('add_book-reviews');
-		$role->add_cap('publish_book-reviews');
-		$role->add_cap('edit_book-reviews');
-		$role->add_cap('read_book-reviews');
-		$role->add_cap('edit_published_book-reviews');
-		$role->add_cap('delete_published_book-reviews');
-		$role->add_cap('delete_book-reviews');
+		if ( get_role('author') ) {
+			$role = get_role( 'author' );
+			$role->add_cap('add_book-reviews');
+			$role->add_cap('publish_book-reviews');
+			$role->add_cap('edit_book-reviews');
+			$role->add_cap('read_book-reviews');
+			$role->add_cap('edit_published_book-reviews');
+			$role->add_cap('delete_published_book-reviews');
+			$role->add_cap('delete_book-reviews');
+		}
 
 		// add book-reviews caps to editors
-		$role = get_role( 'editor' );
-		$role->add_cap('add_book-reviews');
-		$role->add_cap('publish_book-reviews');
-		$role->add_cap('edit_book-reviews');
-		$role->add_cap('edit_others_book-reviews');
-		$role->add_cap('read_book-reviews');
-		$role->add_cap('edit_published_book-reviews');
-		$role->add_cap('delete_published_book-reviews');
-		$role->add_cap('delete_book-reviews');
+		if ( get_role('editor') ) {
+			$role = get_role( 'editor' );
+			$role->add_cap('add_book-reviews');
+			$role->add_cap('publish_book-reviews');
+			$role->add_cap('edit_book-reviews');
+			$role->add_cap('edit_others_book-reviews');
+			$role->add_cap('read_book-reviews');
+			$role->add_cap('edit_published_book-reviews');
+			$role->add_cap('delete_published_book-reviews');
+			$role->add_cap('delete_book-reviews');
+		}
 
 		// add book-reviews caps to admins
-		$role = get_role( 'administrator' );
-		$role->add_cap('add_book-reviews');
-		$role->add_cap('publish_book-reviews');
-		$role->add_cap('edit_book-reviews');
-		$role->add_cap('edit_others_book-reviews');
-		$role->add_cap('read_book-reviews');
-		$role->add_cap('edit_published_book-reviews');
-		$role->add_cap('delete_published_book-reviews');
-		$role->add_cap('delete_book-reviews');
-		$role->add_cap('manage_book_review_options');
+		if ( get_role('administrator') ) {
+			$role = get_role( 'administrator' );
+			$role->add_cap('add_book-reviews');
+			$role->add_cap('publish_book-reviews');
+			$role->add_cap('edit_book-reviews');
+			$role->add_cap('edit_others_book-reviews');
+			$role->add_cap('read_book-reviews');
+			$role->add_cap('edit_published_book-reviews');
+			$role->add_cap('delete_published_book-reviews');
+			$role->add_cap('delete_book-reviews');
+			$role->add_cap('manage_book_review_options');
+		}
 
 	}
 

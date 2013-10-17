@@ -4,9 +4,14 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.6
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
+
+TODO
+- look at incorporating ISBN search support
+- figure out why text on a page displays below the book reviews (should I be using output buffering?)
+- shortcode parameter to display full post or excerpts
 
 A book cataloguing and review system designed with bookophiles and librarians in mind.
 
@@ -80,6 +85,9 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.3.3 =
+* fixed issue where a fatal error was thrown trying to add capabilities to WordPress user roles if they do not exist
 
 = 1.3.2 =
 * applied 1.3.1 fix to excerpt filter, too
