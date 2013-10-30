@@ -174,6 +174,9 @@ class Book_Reviews {
 			$role->add_cap('manage_book_review_options');
 		}
 
+		// flush the rewrite rules on activation
+		flush_rewrite_rules();
+
 	}
 
 	/**
