@@ -20,7 +20,7 @@
 ?>
 <div class="wrap">
 	<?php if ( false !== $_REQUEST['settings-updated'] ) : ?>
-		<div class="updated fade"><p><strong><?php _e( 'Book Review options saved', 'book-review' ); ?></strong></p></div>
+		<div class="updated fade"><p><strong><?php _e( 'Book Review options saved', 'book-review-library' ); ?></strong></p></div>
 	<?php endif; ?>
 	<?php screen_icon(); ?>
 	<h2><?php echo esc_html( get_admin_page_title() ); ?></h2>
@@ -31,7 +31,7 @@
 					<?php settings_fields( 'book_reviews_settings' ); ?>
 					<?php book_reviews_do_options(); ?>
 					<p class="submit">
-						<input type="submit" class="button-primary" value="<?php _e( 'Save Options', 'book-review' ); ?>" />
+						<input type="submit" class="button-primary" value="<?php _e( 'Save Options', 'book-review-library' ); ?>" />
 						<input type="hidden" name="book-review-settings-submit" value="Y" />
 					</p>
 				</form>

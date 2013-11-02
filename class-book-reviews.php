@@ -36,7 +36,7 @@ class Book_Reviews {
 	 *
 	 * @var      string
 	 */
-	protected $plugin_slug = 'book-review';
+	protected $plugin_slug = 'book-review-library';
 
 	/**
 	 * Instance of this class.
@@ -85,6 +85,16 @@ class Book_Reviews {
 	}
 
 	/**
+	 * Do i18n stuff
+	 *
+	 * @since 1.4
+	 * @link http://ottopress.com/2013/language-packs-101-prepwork/
+	 */
+	public function setup_i18n() {
+		load_plugin_textdomain( 'book-review-library', false, dirname( plugin_basename( __FILE__ ) ) . '/lang/' );
+	}
+
+	/**
 	 * Fired when the plugin is activated.
 	 *
 	 * @since    1.0.0
@@ -92,7 +102,7 @@ class Book_Reviews {
 	 * @param    boolean    $network_wide    True if WPMU superadmin uses "Network Activate" action, false if WPMU is disabled or plugin is activated on an individual blog.
 	 */
 	public static function activate( $network_wide ) {
-		$result = add_role( 'librarian', __( 'Librarian', 'book-review' ), array(
+		$result = add_role( 'librarian', __( 'Librarian', 'book-review-library' ), array(
 			// core WordPress caps
 			'read' => true,
 			'delete_posts' => true,
@@ -115,7 +125,7 @@ class Book_Reviews {
 			'delete_others_book-reviews' => true
 		) );
 
-		$result = add_role( 'book-reviewer', __( 'Book Reviewer', 'book-review' ), array(
+		$result = add_role( 'book-reviewer', __( 'Book Reviewer', 'book-review-library' ), array(
 			// core WordPress caps
 			'read' => true,
 			'delete_posts' => true,
@@ -174,9 +184,6 @@ class Book_Reviews {
 			$role->add_cap('manage_book_review_options');
 		}
 
-		// flush the rewrite rules on activation
-		flush_rewrite_rules();
-
 	}
 
 	/**
@@ -187,59 +194,69 @@ class Book_Reviews {
 	 * @param    boolean    $network_wide    True if WPMU superadmin uses "Network Deactivate" action, false if WPMU is disabled or plugin is deactivated on an individual blog.
 	 */
 	public static function deactivate( $network_wide ) {
-		$role = get_role( 'librarian' );
-		$role->remove_cap( 'delete_published_book-reviews' );
-		$role->remove_cap( 'edit_published_book-reviews' );
-		$role->remove_cap( 'publish_book-reviews' );
-		$role->remove_cap( 'edit_book-reviews' );
-		$role->remove_cap( 'delete_book-reviews' );
-		$role->remove_cap( 'read_book-reviews' );
-		$role->remove_cap( 'edit_others_book-reviews' );
-		$role->remove_cap( 'edit_minute' );
-		$role->remove_cap( 'manage_book_review_options' );
-		remove_role( 'librarian' );
+		if ( get_role( 'librarian' ) ) {
+			$role = get_role( 'librarian' );
+			$role->remove_cap( 'delete_published_book-reviews' );
+			$role->remove_cap( 'edit_published_book-reviews' );
+			$role->remove_cap( 'publish_book-reviews' );
+			$role->remove_cap( 'edit_book-reviews' );
+			$role->remove_cap( 'delete_book-reviews' );
+			$role->remove_cap( 'read_book-reviews' );
+			$role->remove_cap( 'edit_others_book-reviews' );
+			$role->remove_cap( 'edit_minute' );
+			$role->remove_cap( 'manage_book_review_options' );
+			remove_role( 'librarian' );
+		}
 
-		$role = get_role( 'book-reviewer' );
-		$role->remove_cap( 'add_book-reviews' );
-		$role->remove_cap( 'delete_published_book-reviews' );
-		$role->remove_cap( 'edit_published_book-reviews' );
-		$role->remove_cap( 'publish_book-reviews' );
-		$role->remove_cap( 'edit_book-reviews' );
-		$role->remove_cap( 'delete_book-reviews' );
-		$role->remove_cap( 'read_book-reviews' );
-		remove_role( 'book-reviewer' );
+		if ( get_role( 'book-reviewer' ) ) {
+			$role = get_role( 'book-reviewer' );
+			$role->remove_cap( 'add_book-reviews' );
+			$role->remove_cap( 'delete_published_book-reviews' );
+			$role->remove_cap( 'edit_published_book-reviews' );
+			$role->remove_cap( 'publish_book-reviews' );
+			$role->remove_cap( 'edit_book-reviews' );
+			$role->remove_cap( 'delete_book-reviews' );
+			$role->remove_cap( 'read_book-reviews' );
+			remove_role( 'book-reviewer' );
+		}
 
-		$role = get_role( 'author' );
-		$role->remove_cap('add_agenda');
-		$role->remove_cap('publish_book-reviews');
-		$role->remove_cap('edit_book-reviews');
-		$role->remove_cap('read_book-reviews');
-		$role->remove_cap('edit_published_book-reviews');
-		$role->remove_cap('delete_published_book-reviews');
-		$role->remove_cap('delete_book-reviews');
+		if ( get_role( 'author' ) ) {
+			$role = get_role( 'author' );
+			$role->remove_cap('add_agenda');
+			$role->remove_cap('publish_book-reviews');
+			$role->remove_cap('edit_book-reviews');
+			$role->remove_cap('read_book-reviews');
+			$role->remove_cap('edit_published_book-reviews');
+			$role->remove_cap('delete_published_book-reviews');
+			$role->remove_cap('delete_book-reviews');
+		}
 
-		$role = get_role( 'editor' );
-		$role->remove_cap('add_agenda');
-		$role->remove_cap('add_book-reviews');
-		$role->remove_cap('publish_book-reviews');
-		$role->remove_cap('edit_book-reviews');
-		$role->remove_cap('edit_others_book-reviews');
-		$role->remove_cap('read_book-reviews');
-		$role->remove_cap('edit_published_book-reviews');
-		$role->remove_cap('delete_published_book-reviews');
-		$role->remove_cap('delete_book-reviews');
+		if ( get_role( 'editor' ) ) {
+			$role = get_role( 'editor' );
+			$role->remove_cap('add_agenda');
+			$role->remove_cap('add_book-reviews');
+			$role->remove_cap('publish_book-reviews');
+			$role->remove_cap('edit_book-reviews');
+			$role->remove_cap('edit_others_book-reviews');
+			$role->remove_cap('read_book-reviews');
+			$role->remove_cap('edit_published_book-reviews');
+			$role->remove_cap('delete_published_book-reviews');
+			$role->remove_cap('delete_book-reviews');
+		}
 
-		$role = get_role( 'administrator' );
-		$role->remove_cap('add_agenda');
-		$role->remove_cap('add_book-reviews');
-		$role->remove_cap('publish_book-reviews');
-		$role->remove_cap('edit_book-reviews');
-		$role->remove_cap('edit_others_book-reviews');
-		$role->remove_cap('read_book-reviews');
-		$role->remove_cap('edit_published_book-reviews');
-		$role->remove_cap('delete_published_book-reviews');
-		$role->remove_cap('delete_book-reviews');
-		$role->remove_cap('manage_book_review_options');
+		if ( get_role( 'administrator' ) ) {
+			$role = get_role( 'administrator' );
+			$role->remove_cap('add_agenda');
+			$role->remove_cap('add_book-reviews');
+			$role->remove_cap('publish_book-reviews');
+			$role->remove_cap('edit_book-reviews');
+			$role->remove_cap('edit_others_book-reviews');
+			$role->remove_cap('read_book-reviews');
+			$role->remove_cap('edit_published_book-reviews');
+			$role->remove_cap('delete_published_book-reviews');
+			$role->remove_cap('delete_book-reviews');
+			$role->remove_cap('manage_book_review_options');
+		}
 
 		wp_delete_term( '0', 'rating' );
 		wp_delete_term( '1', 'rating' );
@@ -295,16 +312,14 @@ class Book_Reviews {
 	 * @since   0.1
 	 */
 	public function add_plugin_admin_menu() {
-		if ( current_user_can('manage_book_review_options') ) {
-			$this->plugin_screen_hook_suffix = add_submenu_page(
-				'edit.php?post_type=book-review',
-				__( 'Book Reviews Options', 'book-review' ),
-				__( 'Options', 'book-review' ),
-				'manage_options',
-				$this->plugin_slug . '-options',
-				array( $this, 'display_plugin_admin_page' )
-			);
-		}
+		$this->plugin_screen_hook_suffix = add_submenu_page(
+			'edit.php?post_type=book-review',
+			__( 'Book Reviews Options', 'book-review-library' ),
+			__( 'Options', 'book-review-library' ),
+			'manage_book_review_options',
+			$this->plugin_slug . '-options',
+			array( $this, 'display_plugin_admin_page' )
+		);
 
 	}
 
@@ -342,17 +357,17 @@ class Book_Reviews {
 			'read_post' => 'read_book-review'
 		);
 		$labels = array(
-   			'name' => _x( 'Book Reviews', 'book-review' ),
-   			'singular_name' => _x( 'Book Review', 'book-review' ),
-   			'add_new' => _x( 'Add New', 'book-review' ),
-   			'add_new_item' => _x( 'Add New Book Review', 'book-review' ),
-   			'edit_item' => _x( 'Edit Review', 'book-review' ),
-   			'new_item' => _x( 'New Book Review', 'book-review' ),
-   			'view_item' => _x( 'View Book Review', 'book-review' ),
-   			'search_items' => _x( 'Search Book Reviews', 'book-review' ),
-   			'not_found' => _x( 'No book reviews found', 'book-review' ),
-   			'not_found_in_trash' => _x( 'No book reviews found in Trash', 'book-review' ),
-   			'menu_name' => _x( 'Book Reviews', 'book-review' ),);
+   			'name' => _x( 'Book Reviews', 'book-review-library' ),
+   			'singular_name' => _x( 'Book Review', 'book-review-library' ),
+   			'add_new' => _x( 'Add New', 'book-review-library' ),
+   			'add_new_item' => _x( 'Add New Book Review', 'book-review-library' ),
+   			'edit_item' => _x( 'Edit Review', 'book-review-library' ),
+   			'new_item' => _x( 'New Book Review', 'book-review-library' ),
+   			'view_item' => _x( 'View Book Review', 'book-review-library' ),
+   			'search_items' => _x( 'Search Book Reviews', 'book-review-library' ),
+   			'not_found' => _x( 'No book reviews found', 'book-review-library' ),
+   			'not_found_in_trash' => _x( 'No book reviews found in Trash', 'book-review-library' ),
+   			'menu_name' => _x( 'Book Reviews', 'book-review-library' ),);
 		$args = array('labels' => $labels,
 			'hierarchical' => false,
 			'description' => 'Book Review',
@@ -374,6 +389,8 @@ class Book_Reviews {
 			'map_meta_cap' => true
 		);
 		register_post_type( 'book-review', $args );
+		// flush the rewrite rules after the post type is registered
+		flush_rewrite_rules();
 	}
 
 	/**
@@ -383,24 +400,24 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_genre() {
 		register_taxonomy('genre', array('book-review'), array(
-			'label' => __('Genres', 'book-review'),
+			'label' => __('Genres', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Genres', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Genre', 'taxonomy Review Author', 'book-review' ),
-				'search_items' =>  __( 'Search Genres', 'book-review' ),
-				'popular_items' => __( 'Popular Genres', 'book-review' ),
-				'all_items' => __( 'All Genres', 'book-review' ),
+				'name' => _x( 'Genres', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Genre', 'taxonomy Review Author', 'book-review-library' ),
+				'search_items' =>  __( 'Search Genres', 'book-review-library' ),
+				'popular_items' => __( 'Popular Genres', 'book-review-library' ),
+				'all_items' => __( 'All Genres', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Genre', 'book-review' ),
-				'update_item' => __( 'Update Genre', 'book-review' ),
-				'add_new_item' => __( 'Add New Genre', 'book-review' ),
-				'new_item_name' => __( 'New Genre Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate genres with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove genres', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used genres', 'book-review' ),
-				'not_found' => __( 'No genres found', 'book-review' ),
-				'menu_name' => __( 'Genres', 'book-review' ),
+				'edit_item' => __( 'Edit Genre', 'book-review-library' ),
+				'update_item' => __( 'Update Genre', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Genre', 'book-review-library' ),
+				'new_item_name' => __( 'New Genre Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate genres with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove genres', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used genres', 'book-review-library' ),
+				'not_found' => __( 'No genres found', 'book-review-library' ),
+				'menu_name' => __( 'Genres', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -432,22 +449,22 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_review_author() {
 		register_taxonomy('review-author', array('book-review'), array(
-			'label' => __('Review Author', 'book-review'),
+			'label' => __('Review Author', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Review Author', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Review Author', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Review Authors', 'book-review' ),
-				'popular_items' => __( 'Popular Review Authors', 'book-review' ),
-				'all_items' => __( 'All Review Authors', 'book-review' ),
+				'name' => _x( 'Review Author', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Review Author', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Review Authors', 'book-review-library' ),
+				'popular_items' => __( 'Popular Review Authors', 'book-review-library' ),
+				'all_items' => __( 'All Review Authors', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Review Author', 'book-review' ),
-				'update_item' => __( 'Update Review Author', 'book-review' ),
-				'add_new_item' => __( 'Add New Review Author', 'book-review' ),
-				'new_item_name' => __( 'New Review Author Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Review Authors with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Review Authors', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Review Authors', 'book-review' ),
+				'edit_item' => __( 'Edit Review Author', 'book-review-library' ),
+				'update_item' => __( 'Update Review Author', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Review Author', 'book-review-library' ),
+				'new_item_name' => __( 'New Review Author Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Review Authors with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Review Authors', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Review Authors', 'book-review-library' ),
 				'menu_name' => __( 'Review Authors' ),
 			),
 			'public' => true,
@@ -480,23 +497,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_book_author() {
 		register_taxonomy('book-author', array('book-review'), array(
-			'label' => __('Book Authors', 'book-review'),
+			'label' => __('Book Authors', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Book Authors', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Author', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Book Authors', 'book-review' ),
-				'popular_items' => __( 'Popular Book Authors', 'book-review' ),
-				'all_items' => __( 'All Book Authors', 'book-review' ),
+				'name' => _x( 'Book Authors', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Author', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Book Authors', 'book-review-library' ),
+				'popular_items' => __( 'Popular Book Authors', 'book-review-library' ),
+				'all_items' => __( 'All Book Authors', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Author', 'book-review' ),
-				'update_item' => __( 'Update Author', 'book-review' ),
-				'add_new_item' => __( 'Add New Author', 'book-review' ),
-				'new_item_name' => __( 'New Author Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Book Authors with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Book Authors', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Book Authors', 'book-review' ),
-				'menu_name' => __( 'Book Authors', 'book-review' ),
+				'edit_item' => __( 'Edit Author', 'book-review-library' ),
+				'update_item' => __( 'Update Author', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Author', 'book-review-library' ),
+				'new_item_name' => __( 'New Author Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Book Authors with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Book Authors', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Book Authors', 'book-review-library' ),
+				'menu_name' => __( 'Book Authors', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -527,23 +544,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_reading_level() {
 		register_taxonomy('reading-level', array('book-review'), array(
-			'label' => __('Reading Level', 'book-review'),
+			'label' => __('Reading Level', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Reading Level', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Reading Level', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Reading Levels', 'book-review' ),
-				'popular_items' => __( 'Popular Reading Levels', 'book-review' ),
-				'all_items' => __( 'All Reading Levels', 'book-review' ),
+				'name' => _x( 'Reading Level', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Reading Level', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Reading Levels', 'book-review-library' ),
+				'popular_items' => __( 'Popular Reading Levels', 'book-review-library' ),
+				'all_items' => __( 'All Reading Levels', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Reading Level', 'book-review' ),
-				'update_item' => __( 'Update Reading Level', 'book-review' ),
-				'add_new_item' => __( 'Add New Reading Level', 'book-review' ),
-				'new_item_name' => __( 'New Reading Level Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Reading Levels with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Reading Levels', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Reading Levels', 'book-review' ),
-				'menu_name' => __( 'Reading Levels', 'book-review' ),
+				'edit_item' => __( 'Edit Reading Level', 'book-review-library' ),
+				'update_item' => __( 'Update Reading Level', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Reading Level', 'book-review-library' ),
+				'new_item_name' => __( 'New Reading Level Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Reading Levels with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Reading Levels', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Reading Levels', 'book-review-library' ),
+				'menu_name' => __( 'Reading Levels', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -574,23 +591,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_subject() {
 		register_taxonomy('subject', array('book-review'), array(
-			'label' => __('Subjects', 'book-review'),
+			'label' => __('Subjects', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Subjects', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Subject', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Subjects', 'book-review' ),
-				'popular_items' => __( 'Popular Subjects', 'book-review' ),
-				'all_items' => __( 'All Subjects', 'book-review' ),
+				'name' => _x( 'Subjects', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Subject', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Subjects', 'book-review-library' ),
+				'popular_items' => __( 'Popular Subjects', 'book-review-library' ),
+				'all_items' => __( 'All Subjects', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Subject', 'book-review' ),
-				'update_item' => __( 'Update Subject', 'book-review' ),
-				'add_new_item' => __( 'Add New Subject', 'book-review' ),
-				'new_item_name' => __( 'New Subject Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Subjects with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Subjects', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Subjects', 'book-review' ),
-				'menu_name' => __( 'Subjects', 'book-review' ),
+				'edit_item' => __( 'Edit Subject', 'book-review-library' ),
+				'update_item' => __( 'Update Subject', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Subject', 'book-review-library' ),
+				'new_item_name' => __( 'New Subject Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Subjects with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Subjects', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Subjects', 'book-review-library' ),
+				'menu_name' => __( 'Subjects', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -621,23 +638,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_illustrator() {
 		register_taxonomy('illustrator', array('book-review'), array(
-			'label' => __('Illustrators', 'book-review'),
+			'label' => __('Illustrators', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Illustrators', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Illustrator', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Illustrators', 'book-review' ),
-				'popular_items' => __( 'Popular Illustrators', 'book-review' ),
-				'all_items' => __( 'All Illustrators', 'book-review' ),
+				'name' => _x( 'Illustrators', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Illustrator', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Illustrators', 'book-review-library' ),
+				'popular_items' => __( 'Popular Illustrators', 'book-review-library' ),
+				'all_items' => __( 'All Illustrators', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Illustrator', 'book-review' ),
-				'update_item' => __( 'Update Illustrator', 'book-review' ),
-				'add_new_item' => __( 'Add New Illustrator', 'book-review' ),
-				'new_item_name' => __( 'New Illustrator Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Illustrators with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Illustrators', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Illustrators', 'book-review' ),
-				'menu_name' => __( 'Illustrators', 'book-review' ),
+				'edit_item' => __( 'Edit Illustrator', 'book-review-library' ),
+				'update_item' => __( 'Update Illustrator', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Illustrator', 'book-review-library' ),
+				'new_item_name' => __( 'New Illustrator Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Illustrators with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Illustrators', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Illustrators', 'book-review-library' ),
+				'menu_name' => __( 'Illustrators', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -668,23 +685,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_awards() {
 		register_taxonomy('awards', array('book-review'), array(
-			'label' => __('Awards', 'book-review'),
+			'label' => __('Awards', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Awards', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Award', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Awards', 'book-review' ),
-				'popular_items' => __( 'Popular Awards', 'book-review' ),
-				'all_items' => __( 'All Awards', 'book-review' ),
+				'name' => _x( 'Awards', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Award', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Awards', 'book-review-library' ),
+				'popular_items' => __( 'Popular Awards', 'book-review-library' ),
+				'all_items' => __( 'All Awards', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Award', 'book-review' ),
-				'update_item' => __( 'Update Award', 'book-review' ),
-				'add_new_item' => __( 'Add New Award', 'book-review' ),
-				'new_item_name' => __( 'New Award Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Awards with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Awards', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Awards', 'book-review' ),
-				'menu_name' => __( 'Awards', 'book-review' ),
+				'edit_item' => __( 'Edit Award', 'book-review-library' ),
+				'update_item' => __( 'Update Award', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Award', 'book-review-library' ),
+				'new_item_name' => __( 'New Award Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Awards with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Awards', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Awards', 'book-review-library' ),
+				'menu_name' => __( 'Awards', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -715,23 +732,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_series() {
 		register_taxonomy('series', array('book-review'), array(
-			'label' => __('Series', 'book-review'),
+			'label' => __('Series', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Series', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Series', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Series', 'book-review' ),
-				'popular_items' => __( 'Popular Series', 'book-review' ),
-				'all_items' => __( 'All Series', 'book-review' ),
+				'name' => _x( 'Series', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Series', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Series', 'book-review-library' ),
+				'popular_items' => __( 'Popular Series', 'book-review-library' ),
+				'all_items' => __( 'All Series', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Series', 'book-review' ),
-				'update_item' => __( 'Update Series', 'book-review' ),
-				'add_new_item' => __( 'Add New Series', 'book-review' ),
-				'new_item_name' => __( 'New Series Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Series with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Series', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Series', 'book-review' ),
-				'menu_name' => __( 'Series', 'book-review' ),
+				'edit_item' => __( 'Edit Series', 'book-review-library' ),
+				'update_item' => __( 'Update Series', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Series', 'book-review-library' ),
+				'new_item_name' => __( 'New Series Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Series with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Series', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Series', 'book-review-library' ),
+				'menu_name' => __( 'Series', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,
@@ -762,23 +779,23 @@ class Book_Reviews {
 	 */
 	public function register_taxonomy_rating() {
 		register_taxonomy('rating', array('book-review'), array(
-			'label' => __('Star Ratings', 'book-review'),
+			'label' => __('Star Ratings', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Star Ratings', 'taxonomy general name', 'book-review' ),
-				'singular_name' => _x( 'Star', 'taxonomy singular name', 'book-review' ),
-				'search_items' =>  __( 'Search Ratings', 'book-review' ),
-				'popular_items' => __( 'Popular Ratings', 'book-review' ),
-				'all_items' => __( 'Stars', 'book-review' ),
+				'name' => _x( 'Star Ratings', 'taxonomy general name', 'book-review-library' ),
+				'singular_name' => _x( 'Star', 'taxonomy singular name', 'book-review-library' ),
+				'search_items' =>  __( 'Search Ratings', 'book-review-library' ),
+				'popular_items' => __( 'Popular Ratings', 'book-review-library' ),
+				'all_items' => __( 'Stars', 'book-review-library' ),
 				'parent_item' => null,
 				'parent_item_colon' => null,
-				'edit_item' => __( 'Edit Rating', 'book-review' ),
-				'update_item' => __( 'Update Rating', 'book-review' ),
-				'add_new_item' => __( 'Add New Rating', 'book-review' ),
-				'new_item_name' => __( 'New Rating Name', 'book-review' ),
-				'separate_items_with_commas' => __( 'Separate Star Ratings with commas', 'book-review' ),
-				'add_or_remove_items' => __( 'Add or remove Star Ratings', 'book-review' ),
-				'choose_from_most_used' => __( 'Choose from the most used Star Ratings', 'book-review' ),
-				'menu_name' => __( 'Star Ratings', 'book-review' ),
+				'edit_item' => __( 'Edit Rating', 'book-review-library' ),
+				'update_item' => __( 'Update Rating', 'book-review-library' ),
+				'add_new_item' => __( 'Add New Rating', 'book-review-library' ),
+				'new_item_name' => __( 'New Rating Name', 'book-review-library' ),
+				'separate_items_with_commas' => __( 'Separate Star Ratings with commas', 'book-review-library' ),
+				'add_or_remove_items' => __( 'Add or remove Star Ratings', 'book-review-library' ),
+				'choose_from_most_used' => __( 'Choose from the most used Star Ratings', 'book-review-library' ),
+				'menu_name' => __( 'Star Ratings', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => false,
@@ -809,27 +826,27 @@ class Book_Reviews {
 	 */
 	public function insert_star_ratings() {
 		wp_insert_term( '0', 'rating', array(
-			'description' => __( 'Zero stars', 'book-review' ),
+			'description' => __( 'Zero stars', 'book-review-library' ),
 			'slug' => 'zero-stars'
 		) );
 		wp_insert_term( '1', 'rating', array(
-			'description' => __( 'One star', 'book-review' ),
+			'description' => __( 'One star', 'book-review-library' ),
 			'slug' => 'one-star'
 		) );
 		wp_insert_term( '2', 'rating', array(
-			'description' => __( 'Two stars', 'book-review' ),
+			'description' => __( 'Two stars', 'book-review-library' ),
 			'slug' => 'two-stars'
 		) );
 		wp_insert_term( '3', 'rating', array(
-			'description' => __( 'Three stars', 'book-review' ),
+			'description' => __( 'Three stars', 'book-review-library' ),
 			'slug' => 'three-stars'
 		) );
 		wp_insert_term( '4', 'rating', array(
-			'description' => __( 'Four stars', 'book-review' ),
+			'description' => __( 'Four stars', 'book-review-library' ),
 			'slug' => 'four-stars'
 		) );
 		wp_insert_term( '5', 'rating', array(
-			'description' => __( 'Five stars', 'book-review' ),
+			'description' => __( 'Five stars', 'book-review-library' ),
 			'slug' => 'five-stars'
 		) );
 	}
@@ -863,30 +880,30 @@ class Book_Reviews {
 			unset( $wp_meta_boxes['book-review']['normal']['core']['authordiv'] );
 
 			unset( $wp_meta_boxes['book-review']['side']['core']['book-authordiv'] );
-			add_meta_box( 'book-authordiv', __( 'Book Author', 'book-review' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'book-author' ) );
+			add_meta_box( 'book-authordiv', __( 'Book Author', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'book-author' ) );
 
 			if ( isset($options['illustrator']) && ($options['illustrator']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['illustratordiv'] );
-				add_meta_box( 'illustratordiv', __( 'Illustrator', 'book-review' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'illustrator' ) );
+				add_meta_box( 'illustratordiv', __( 'Illustrator', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'illustrator' ) );
 			}
 
 			if ( isset($options['series']) && ($options['series']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['seriesdiv'] );
-				add_meta_box( 'seriesdiv', __( 'Series', 'book-review' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'series' ) );
+				add_meta_box( 'seriesdiv', __( 'Series', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'series' ) );
 			}
 
 			if ( isset($options['reading-level']) && ($options['reading-level']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['tagsdiv-reading-level'] );
-				add_meta_box( 'tagsdiv-reading-level', __( 'Reading Level', 'book-review' ), 'post_tags_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'reading-level' ) );
+				add_meta_box( 'tagsdiv-reading-level', __( 'Reading Level', 'book-review-library' ), 'post_tags_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'reading-level' ) );
 			}
 
 			if ( isset($options['rating']) && ($options['rating']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['ratingdiv'] );
-				add_meta_box( 'ratingdiv', __( 'Star Rating', 'book-review' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'rating' ) );
+				add_meta_box( 'ratingdiv', __( 'Star Rating', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'rating' ) );
 			}
 
-			remove_meta_box( 'postimagediv', 'book-review', 'side' );
-	    	add_meta_box('postimagediv', __('Book Cover', 'book-review'), 'post_thumbnail_meta_box', 'book-review', 'side', 'default');
+			remove_meta_box( 'postimagediv', 'book-review-library', 'side' );
+	    	add_meta_box('postimagediv', __('Book Cover', 'book-review-library'), 'post_thumbnail_meta_box', 'book-review-library', 'side', 'default');
 	    }
 	}
 
@@ -896,7 +913,7 @@ class Book_Reviews {
 	 * @since 	1.0.0
 	 */
 	public function book_reviews_meta_box() {
-		add_meta_box( 'book-reviews-meta', __('Additional Information', 'book-review'), array($this,'book_reviews_box'), 'book-review', 'normal', 'default' );
+		add_meta_box( 'book-reviews-meta', __('Additional Information', 'book-review-library'), array($this,'book_reviews_box'), 'book-review-library', 'normal', 'default' );
 	}
 
 	/**
@@ -914,20 +931,25 @@ class Book_Reviews {
 		echo '<input type="hidden" name="noncename" id="noncename" value="' .
 		wp_create_nonce( plugin_basename(__FILE__) ) . '" />';
 
+		echo '<div class="isbn-meta">';
+		echo '<label for="isbn"><strong>' . __( 'ISBN:', 'book-review-library' ) . '</strong></label><br />';
+		echo '<input class="widefat" id="isbn" name="isbn" value="' . wp_strip_all_tags( get_post_meta( $post->ID, 'isbn', true ), true ) . '" type="text" />';
+		echo '</div>';
+
 		if ( isset($options['stock']) && ($options['stock'] == true) ) {
 			echo '<div class="in-stock-box">';
-			echo '<label for="in-stock"><strong>' . __( 'In stock?', 'book-review' ) . '</strong></label><br />';
+			echo '<label for="in-stock"><strong>' . __( 'In stock?', 'book-review-library' ) . '</strong></label><br />';
 			echo '<select name="book_in_stock">';
 			$selected = get_post_meta( $post->ID, 'book_in_stock', true );
-			echo '<option value="1" ' . selected( $selected, 1 ) . '>' . __( 'Book is in stock', 'book-review' ) . '</option>';
-			echo '<option value="0" ' . selected( $selected, 0 ) . '>' . __( 'Book out of stock', 'book-review' ) . '</option>';
+			echo '<option value="1" ' . selected( $selected, 1 ) . '>' . __( 'Book is in stock', 'book-review-library' ) . '</option>';
+			echo '<option value="0" ' . selected( $selected, 0 ) . '>' . __( 'Book out of stock', 'book-review-library' ) . '</option>';
 			echo '</select>';
 			echo '</div>';
 		}
 
 		if ( isset($options['awards']) && ($options['awards'] == true) ) {
 			echo '<div class="award-image-upload">';
-			echo '<label for-"award-image-upload"><strong>' . __( 'Upload Award Image', 'book-review' ) . '</strong></label><br />';
+			echo '<label for-"award-image-upload"><strong>' . __( 'Upload Award Image', 'book-review-library' ) . '</strong></label><br />';
 			echo '<input style="width: 55%;" id="award_image" class="award_image" name="award_image" value="' . get_post_meta($post->ID, 'award_image', true) . '" type="text" /> <input id="upload_file_image_button" type="button" class="upload_button button button-primary" value="Upload Image" />';
 			echo '</div>';
 		}
@@ -960,7 +982,7 @@ class Book_Reviews {
 	 * @return 	string 	returns the modified text
 	 */
 	public function do_thumb($content){
-		 return str_replace(__('Set featured image'), __('Select Book Cover', 'book-review'),$content);
+		 return str_replace(__('Set featured image'), __('Select Book Cover', 'book-review-library'),$content);
 	}
 
 	/**
@@ -973,33 +995,33 @@ class Book_Reviews {
 	public function edit_book_review_columns( $columns ) {
 		$default_columns = array(
 			'cb' => '<input type="checkbox" />',
-			'title' => __( 'Title', 'book-review' ),
-			'book_author' => __( 'Author', 'book-review' ),
-			'genre' => __( 'Genre', 'book-review' ),
+			'title' => __( 'Title', 'book-review-library' ),
+			'book_author' => __( 'Author', 'book-review-library' ),
+			'genre' => __( 'Genre', 'book-review-library' ),
 		);
 		$series_column = array();
 		if ( taxonomy_exists( 'series' ) ) {
-			$series_column = array( 'series' => __( 'Series', 'book-review' ) );
+			$series_column = array( 'series' => __( 'Series', 'book-review-library' ) );
 		}
 		$illustrator_column = array();
 		if ( taxonomy_exists( 'illustrator' ) ) {
-			$illustrator_column = array( 'illustrator' => __( 'Illustrator', 'book-review' ) );
+			$illustrator_column = array( 'illustrator' => __( 'Illustrator', 'book-review-library' ) );
 		}
 		$subject_column = array();
 		if ( taxonomy_exists( 'subject' ) ) {
-			$subject_column = array( 'subjects' => __( 'Subjects', 'book-review' ) );
+			$subject_column = array( 'subjects' => __( 'Subjects', 'book-review-library' ) );
 		}
 		$reading_level_column = array();
 		if ( taxonomy_exists( 'reading-level' ) ) {
-			$reading_level_column = array( 'reading_level' => __( 'Reading Level', 'book-review' ) );
+			$reading_level_column = array( 'reading_level' => __( 'Reading Level', 'book-review-library' ) );
 		}
 		$awards_column = array();
 		if ( taxonomy_exists( 'awards' ) ) {
-			$awards_column = array( 'awards' => __( 'Awards', 'book-review' ) );
+			$awards_column = array( 'awards' => __( 'Awards', 'book-review-library' ) );
 		}
 		$rating_column = array();
 		if ( taxonomy_exists( 'rating' ) ) {
-			$rating_column = array( 'rating' => __( 'Rating', 'book-review' ) );
+			$rating_column = array( 'rating' => __( 'Rating', 'book-review-library' ) );
 		}
 		$columns = array_merge($default_columns, $series_column, $illustrator_column, $subject_column, $reading_level_column, $awards_column, $rating_column);
 
@@ -1039,7 +1061,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No authors found', 'book-review' );
+					_e( 'No authors found', 'book-review-library' );
 				}
 				break;
 
@@ -1066,7 +1088,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No genres found', 'book-review' );
+					_e( 'No genres found', 'book-review-library' );
 				}
 				break;
 
@@ -1093,7 +1115,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No series found', 'book-review' );
+					_e( 'No series found', 'book-review-library' );
 				}
 				break;
 
@@ -1120,7 +1142,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No illustrators found', 'book-review' );
+					_e( 'No illustrators found', 'book-review-library' );
 				}
 				break;
 
@@ -1147,7 +1169,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No subjects found', 'book-review' );
+					_e( 'No subjects found', 'book-review-library' );
 				}
 				break;
 
@@ -1174,7 +1196,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No reading level found', 'book-review' );
+					_e( 'No reading level found', 'book-review-library' );
 				}
 				break;
 
@@ -1201,7 +1223,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No awards found', 'book-review' );
+					_e( 'No awards found', 'book-review-library' );
 				}
 				break;
 
@@ -1233,7 +1255,7 @@ class Book_Reviews {
 							$rating = '<div class="genericon genericon-star"></div>';
 						}
 						else {
-							$rating = _e( 'No rating found', 'book-review' );
+							$rating = _e( 'No rating found', 'book-review-library' );
 						}
 						$out[] = sprintf( '<a href="%s">%s</a>',
 						esc_url( add_query_arg( array( 'post_type' => $post->post_type, 'rating' => $term->slug ), 'edit.php' ) ),
@@ -1246,7 +1268,7 @@ class Book_Reviews {
 				}
 				// if no terms are found, say something
 				else {
-					_e( 'No rating found', 'book-review' );
+					_e( 'No rating found', 'book-review-library' );
 				}
 				break;
 
@@ -1254,6 +1276,32 @@ class Book_Reviews {
 			default :
 				break;
 		}
+	}
+
+	/**
+	 * Adds a filter on the search to allow searching by ISBN
+	 *
+	 * @since 1.4
+	 * @link http://wordpress.org/support/topic/include-custom-field-values-in-search?replies=16#post-1932930
+	 * @link http://www.devblog.fr/en/2013/09/05/modifying-wordpress-search-query-to-include-taxonomy-and-meta/
+	 */
+	public function search_by_isbn( $where ) {
+		// load the meta keys into an array
+        $keys = array( 'isbn' ); // currently we're just using one, but we can expand this later
+        if( is_search() && !is_admin()) {
+			global $wpdb;
+			$query = get_search_query();
+			$query = like_escape( $query );
+
+			// include postmeta in search
+			 foreach ( $keys as $key ) {
+			 	$where .= " OR {$wpdb->posts}.ID IN (SELECT {$wpdb->postmeta}.post_id FROM {$wpdb->posts}, {$wpdb->postmeta} WHERE {$wpdb->postmeta}.meta_key = '$key' AND {$wpdb->postmeta}.meta_value LIKE '%$query%' AND {$wpdb->posts}.ID = {$wpdb->postmeta}.post_id)";
+			 }
+			 // include taxonomy in search
+			$where .= " OR {$wpdb->posts}.ID IN (SELECT {$wpdb->posts}.ID FROM {$wpdb->posts},{$wpdb->term_relationships},{$wpdb->terms} WHERE {$wpdb->posts}.ID = {$wpdb->term_relationships}.object_id AND {$wpdb->term_relationships}.term_taxonomy_id = {$wpdb->terms}.term_id AND {$wpdb->terms}.name LIKE '%$query%')";
+
+        }
+        return $where;
 	}
 
 	/**
@@ -1276,7 +1324,7 @@ class Book_Reviews {
 		}
 
 		/* ready our data for storage */
-		$meta_keys = array('award_image' => 'text', 'book_in_stock' => 'text');
+		$meta_keys = array('award_image' => 'text', 'book_in_stock' => 'text', 'isbn' => 'text');
 
 		/* Add values of $mydata as custom fields */
 		foreach ($meta_keys as $meta_key => $type) {
@@ -1333,7 +1381,8 @@ class Book_Reviews {
 		extract(shortcode_atts( array(
 			'count' => '',
 			'covers' => true,
-			'order_by' => 'date_added' // author, title, date added (default)
+			'order_by' => 'date_added', // author, title, date added (default)
+			'format' => 'none' // 0 = none, 1 = excerpt, 2 = full
 		), $atts ));
 
 		$covers = null;
@@ -1372,6 +1421,15 @@ class Book_Reviews {
 					break;
 			}
 		}
+		if ( isset( $atts['format'] ) ) {
+			$format = 0;
+			if ( 'excerpt' == $atts['format'] ) {
+				$format = 1;
+			}
+			if ( 'full' == $atts['format'] ) {
+				$format = 2;
+			}
+		}
 
 		if ( !$book_author ) { // if there's no author, do things normally
 			$args = array(
@@ -1382,20 +1440,31 @@ class Book_Reviews {
 			);
 
 			$query = new WP_Query( $args );
-
+			ob_start();
 			if ( $query->have_posts() ) : while ( $query->have_posts() ) : $query->the_post(); ?>
-			<div class="book-review" id="book-review-<?php echo get_the_ID(); ?>">
+			<div class="book-review-wrapper" id="book-review-<?php echo get_the_ID(); ?>">
 				<?php if ( has_term('','book-author') && ( isset($options['title-filter']) && $options['title-filter'] ) ) {
-					echo sprintf( __('%s %s by %s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>', get_book_author() ) . '</h4>';
+					/* translators: 1: title, 2: author */
+					echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>' . get_book_author() . '</h4>');
 				} else {
 					echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
 				} ?>
 
-				<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
-					<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" >
-						<?php the_post_thumbnail('thumbnail', array('class' => 'alignleft')); ?>
-					</a>
-				<?php } ?>
+				<div <?php post_class( 'book-review-sc' ); ?>>
+					<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
+						<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" class="alignleft pull-left thumbnail">
+							<?php the_post_thumbnail('thumbnail'); ?>
+						</a>
+					<?php } ?>
+
+					<?php if ( $format ) {
+						if ( $format == 1 ) { ?>
+							<?php the_excerpt(); ?>
+						<?php } elseif ( $format == 2 ) { ?>
+							<?php the_content(); ?>
+						<?php }
+					} ?>
+				</div>
 
 				<div class="post-meta">
 					<?php if ( has_term('','rating') ) {
@@ -1414,47 +1483,48 @@ class Book_Reviews {
 						$rev_auth_slug = $rev_auth->slug;
 						$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
 						echo '<span class="author">';
-						echo sprintf( __('Review by %s', 'book-review'), $author_string );
+						echo sprintf( __('Review by %s', 'book-review-library'), $author_string );
 						echo '</span><br />';
 					}
 					if ( has_term('', 'reading-level' ) ) {
 						echo '<span class="reading-level">';
-						echo sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
+						echo sprintf( __('Reading Level: %s', 'book-review-library'), get_reading_level() );
 						echo '<span><br />';
 					}
 					if ( isset($options['stock']) && $options['stock'] ) {
 						if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
 							echo '<span class="in-stock">';
-							_e( 'This book is <strong>in stock</strong>', 'book-review' );
+							_e( 'This book is <strong>in stock</strong>', 'book-review-library' );
 							echo '</span>';
 						} else {
 							echo '<span class="out-of-stock">';
-							_e( 'This book is <strong>currently checked out</strong>', 'book-review' );
+							_e( 'This book is <strong>currently checked out</strong>', 'book-review-library' );
 							echo '</span>';
 						}
 					} ?>
 				</div>
 				<div class="post-data">
 					<?php if ( isset($options['title-filter']) && !$options['title-filter']  && has_term('', 'book-author') ) { ?>
-						<span class="book-author"><?php echo sprintf( __( '<strong>Author:</strong> %s', 'book-review' ), get_book_author() ); ?></span><br />
+						<span class="book-author"><?php echo sprintf( __( '<strong>Author:</strong> %s', 'book-review-library' ), get_book_author() ); ?></span><br />
 					<?php } ?>
 					<?php if ( has_term('','genre') ) { ?>
-						<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()); ?></span><br />
+						<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()); ?></span><br />
 					<?php } ?>
 					<?php if ( has_term('','series') ) { ?>
-						<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review' ), get_series()); ?></span>
+						<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()); ?></span>
 					<?php } ?>
 					<?php if ( has_term('','subject') ) { ?>
-						<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review'), get_subjects() ); ?></span><br />
+						<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ); ?></span><br />
 					<?php } ?>
 					<?php if ( has_term('','illustrator') ) { ?>
-						<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s', 'book-review'), get_illustrator() ); ?></span>
+						<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s', 'book-review-library'), get_illustrator() ); ?></span>
 					<?php } ?>
 				</div>
 			</div>
 			<?php
 			endwhile; endif;
 			wp_reset_query();
+			return ob_get_clean();
 		} else { // we're doing this by book author, time to loop through again....
 			if ( !empty($terms) ) {
 				foreach ( $terms as $term ) {
@@ -1472,20 +1542,30 @@ class Book_Reviews {
 						'order' => 'ASC'
 					);
 					$query = new WP_Query( $args );
-
+					ob_start();
 					if ( $query->have_posts() ) : while ( $query->have_posts() ) : $query->the_post(); ?>
 					<div class="book-review" id="book-review-<?php echo get_the_ID(); ?>">
 						<?php if ( has_term('','book-author') && ( isset($options['title-filter']) && $options['title-filter'] ) ) {
-							echo sprintf( __('%s %s by %s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>', get_book_author() ) . '</h4>';
+							echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>' . get_book_author() . '</h4>' );
 						} else {
 							echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
 						} ?>
 
-						<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
-							<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" >
-								<?php the_post_thumbnail('thumbnail', array('class' => 'alignleft')); ?>
-							</a>
-						<?php } ?>
+						<div <?php post_class( 'book-review-sc' ); ?>>
+							<?php if ( ($covers == 'true') && has_post_thumbnail() ) { ?>
+								<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>" class="alignleft pull-left thumbnail">
+									<?php the_post_thumbnail('thumbnail'); ?>
+								</a>
+							<?php } ?>
+
+							<?php if ( $format ) {
+								if ( $format == 1 ) { ?>
+									<?php the_excerpt(); ?>
+								<?php } elseif ( $format == 2 ) { ?>
+									<?php the_content(); ?>
+								<?php }
+							} ?>
+						</div>
 
 						<div class="post-meta">
 							<?php if ( has_term('','rating') ) {
@@ -1504,47 +1584,48 @@ class Book_Reviews {
 								$rev_auth_slug = $rev_auth->slug;
 								$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
 								echo '<span class="author">';
-								echo sprintf( __('Review by %s', 'book-review'), $author_string );
+								echo sprintf( __('Review by %s', 'book-review-library'), $author_string );
 								echo '</span><br />';
 							}
 							if ( has_term('', 'reading-level' ) ) {
 								echo '<span class="reading-level">';
-								echo sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
+								echo sprintf( __('Reading Level: %s', 'book-review-library'), get_reading_level() );
 								echo '<span><br />';
 							}
 							if ( isset($options['stock']) && $options['stock'] ) {
 								if ( get_post_meta( get_the_ID(), 'book_in_stock', true ) ) {
 									echo '<span class="in-stock">';
-									_e( 'This book is <strong>in stock</strong>', 'book-review' );
+									_e( 'This book is <strong>in stock</strong>', 'book-review-library' );
 									echo '</span>';
 								} else {
 									echo '<span class="out-of-stock">';
-									_e( 'This book is <strong>currently checked out</strong>', 'book-review' );
+									_e( 'This book is <strong>currently checked out</strong>', 'book-review-library' );
 									echo '</span>';
 								}
 							} ?>
 						</div>
 						<div class="post-data">
 							<?php if ( isset($options['title-filter']) && !$options['title-filter']  && has_term('', 'book-author') ) { ?>
-								<span class="book-author"><?php echo sprintf( __( '<strong>Author:</strong> %s', 'book-review' ), get_book_author() ); ?></span><br />
+								<span class="book-author"><?php echo sprintf( __( '<strong>Author:</strong> %s', 'book-review-library' ), get_book_author() ); ?></span><br />
 							<?php } ?>
 							<?php if ( has_term('','genre') ) { ?>
-								<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()); ?></span><br />
+								<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()); ?></span><br />
 							<?php } ?>
 							<?php if ( has_term('','series') ) { ?>
-								<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review' ), get_series()); ?></span>
+								<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()); ?></span>
 							<?php } ?>
 							<?php if ( has_term('','subject') ) { ?>
-								<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review'), get_subjects() ); ?></span><br />
+								<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ); ?></span><br />
 							<?php } ?>
 							<?php if ( has_term('','illustrator') ) { ?>
-								<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s', 'book-review'), get_illustrator() ); ?></span>
+								<span class="illustrator"><?php echo sprintf( __('<strong>Illustrated by</strong> %s', 'book-review-library'), get_illustrator() ); ?></span>
 							<?php } ?>
 						</div>
 					</div>
 					<?php
 					endwhile; endif;
 					wp_reset_query();
+					return ob_get_clean();
 				}
 			}
 		}

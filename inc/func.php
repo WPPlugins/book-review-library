@@ -218,7 +218,7 @@ function get_rating_stars() {
 			}
 			elseif ( $rating->name == '0' ) {
 				$stars = $rating->name;
-				$rating_out = __( 'Zero stars', 'book-review' );
+				$rating_out = __( 'Zero stars', 'book-review-library' );
 			}
 		}
 
@@ -410,11 +410,11 @@ function book_reviews_true_false() {
 	$result = array(
 		'true' => array(
 			'value' => true,
-			'label' => __( 'Enabled', 'book-review' )
+			'label' => __( 'Enabled', 'book-review-library' )
 		),
 		'false' => array(
 			'value' => false,
-			'label' => __( 'Disabled', 'book-review' )
+			'label' => __( 'Disabled', 'book-review-library' )
 		)
 	);
 	return $result;

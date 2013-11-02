@@ -16,7 +16,7 @@
  */
 class Book_Review_Widget extends WP_Widget {
 	public function __construct() {
-		$widget_options = array( 'classname' => 'book_review_widget', 'description' => __('Displays a list of related books by common taxonomies. This widget only displays when viewing a single book review or a book review archive.', 'book-review') );
+		$widget_options = array( 'classname' => 'book_review_widget', 'description' => __('Displays a list of related books by common taxonomies. This widget only displays when viewing a single book review or a book review archive.', 'book-review-library') );
 
 		$control_options = array( 'id_base' => 'book-review-widget' );
 
@@ -31,7 +31,7 @@ class Book_Review_Widget extends WP_Widget {
 		extract($args);
 		// count is the number of items to show
 		// image toggles whether to display thumbnails
-		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = __('Similar Books', 'book-review'); }
+		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = __('Similar Books', 'book-review-library'); }
 		if ( isset( $instance['count'] ) ) { $count = $instance['count']; } else { $count = 3; }
 		if ( isset( $instance['image'] ) ) { $image = $instance['image']; } else { $image = false; }
 
@@ -78,14 +78,15 @@ class Book_Review_Widget extends WP_Widget {
 									<?php the_post_thumbnail( 'tiny', array('class' => 'alignleft') ); ?>
 								</a>
 								<?php endif; ?>
-								<?php echo sprintf( __('<a href="' . get_permalink() . '">%s</a><br />by %s'), get_the_title(), get_book_author() ); ?>
+								<?php /* translators: 1: title, 2: author */ ?>
+								<?php echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<a href="' . get_permalink() . '">' . get_the_title() . '</a><br />', get_book_author() ); ?>
 							</li>
 						<?php } ?>
 					</ul>
 				</div>
 			<?php
 			} else {
-				_e ('No similar books were found.');
+				_e ('No similar books were found.', 'book-review-library');
 			}
 			echo $args['after_widget'];
 		} elseif ( is_tax() ) {
@@ -122,9 +123,10 @@ class Book_Review_Widget extends WP_Widget {
 								</a>
 								<?php endif; ?>
 								<?php if ( get_book_author() ) {
-									echo sprintf( __('<a href="' . get_permalink() . '">%s</a><br />by %s'), get_the_title(), get_book_author() );
+									/* translators:  1: title, 2: author */
+									echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<a href="' . get_permalink() . '">' . get_the_title() . '</a><br />', get_book_author() );
 								} else {
-									echo sprintf( __('<a href="' . get_permalink() . '">%s</a>'), get_the_title() );
+									echo '<a href="' . get_permalink() . '">' . get_the_title() . '</a>';
 								} ?>
 							</li>
 						<?php } ?>
@@ -136,31 +138,31 @@ class Book_Review_Widget extends WP_Widget {
 	}
 
 	public function form( $instance ) {
-		$defaults = array( 'title' => __('Similar Books', 'book-review'), 'count' => 3, 'image' => false );
+		$defaults = array( 'title' => __('Similar Books', 'book-review-library'), 'count' => 3, 'image' => false );
 		$instance = wp_parse_args((array) $instance, $defaults);
 
 		$values = array(
-				array('id' => false, 'text' => __('No', 'book-review')),
-				array('id' => true, 'text' => __('Yes', 'book-review')));
+				array('id' => false, 'text' => __('No', 'book-review-library')),
+				array('id' => true, 'text' => __('Yes', 'book-review-library')));
 
 		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = $defaults['title']; }
 		if ( isset( $instance['count'] ) ) { $count = $instance['count']; } else { $count = $defaults['count']; }
 		if ( isset( $instance['image'] ) ) { $image = $instance['image']; } else { $image = $defaults['image']; }
 		?>
 		<p>
-			<label for="<?php echo $this->get_field_name('title'); ?>"><?php _e( 'Title:', 'book-review' ); ?></label>
+			<label for="<?php echo $this->get_field_name('title'); ?>"><?php _e( 'Title:', 'book-review-library' ); ?></label>
 			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
-			<span class="description"><?php _e('The title that displays above the widget.', 'book-review'); ?></span>
+			<span class="description"><?php _e('The title that displays above the widget.', 'book-review-library'); ?></span>
 		</p>
 		<p>
-			<label for="<?php echo $this->get_field_name('count'); ?>"><?php _e( 'Count:', 'book-review' ); ?></label>
+			<label for="<?php echo $this->get_field_name('count'); ?>"><?php _e( 'Count:', 'book-review-library' ); ?></label>
 			<input id="<?php echo $this->get_field_id('count'); ?>" name="<?php echo $this->get_field_name('count'); ?>" type="text" value="<?php echo esc_attr( $count ); ?>" size="3" /><br />
-			<span class="description"><?php _e( 'How many reviews to display.','book-review'); ?></span>
+			<span class="description"><?php _e( 'How many reviews to display.','book-review-library'); ?></span>
 		</p>
 		<p>
-			<label for="<?php echo $this->get_field_name('image'); ?>"><?php _e( 'Display Images:' ); ?></label>
+			<label for="<?php echo $this->get_field_name('image'); ?>"><?php _e( 'Display Images:', 'book-review-library' ); ?></label>
 			<?php echo the_select_box($this->get_field_name('image'), $values, $instance['image']); ?><br />
-			<span class="description"><?php _e('Display thumbnail images next to the titles?', 'book-review'); ?></span>
+			<span class="description"><?php _e('Display thumbnail images next to the titles?', 'book-review-library'); ?></span>
 		</p>
 		<?php
 	}
@@ -182,18 +184,18 @@ class Book_Review_Widget extends WP_Widget {
  */
 class Book_Review_Recent_Widget extends WP_Widget {
 	public function __construct() {
-		$widget_options = array( 'classname' => 'recent_book_review_widget', 'description' => __('Displays a list of recent book reviews.', 'book-review') );
+		$widget_options = array( 'classname' => 'recent_book_review_widget', 'description' => __('Displays a list of recent book reviews.', 'book-review-library') );
 
 		$control_options = array( 'id_base' => 'recent-book-review-widget' );
 
-		$this->WP_Widget( 'recent-book-review-widget', 'Recent Book Reviews', $widget_options, $control_options );
+		$this->WP_Widget( 'recent-book-review-widget', __('Recent Book Reviews', 'book-review-library'), $widget_options, $control_options );
 	}
 
 	public function widget( $args, $instance ) {
 		extract($args);
 		// count is the number of items to show
 		// image toggles whether to display thumbnails
-		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = __('Recent Book Reviews', 'book-review'); }
+		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = __('Recent Book Reviews', 'book-review-library'); }
 		if ( isset( $instance['count'] ) ) { $count = $instance['count']; } else { $count = 3; }
 		if ( isset( $instance['image'] ) ) { $image = $instance['image']; } else { $image = false; }
 
@@ -219,9 +221,10 @@ class Book_Review_Recent_Widget extends WP_Widget {
 								</a>
 								<?php endif; ?>
 								<?php if ( get_book_author() ) {
-									echo sprintf( __('<a href="' . get_permalink() . '">%s</a><br />by %s'), get_the_title(), get_book_author() );
+									/* translators: 1: title, 2: author */
+									echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<a href="' . get_permalink() . '">' . get_the_title() . '</a><br />', get_book_author() );
 								} else {
-									echo sprintf( __('<a href="' . get_permalink() . '">%s</a>'), get_the_title() );
+									echo '<a href="' . get_permalink() . '">' . get_the_title() . '</a>';
 								} ?>
 							</li>
 						<?php } ?>
@@ -229,37 +232,37 @@ class Book_Review_Recent_Widget extends WP_Widget {
 				</div>
 			<?php
 			} else {
-				_e ('No books were found.');
+				_e ('No books were found.', 'book-review-library');
 			}
 			echo $args['after_widget'];
 	}
 
 	public function form( $instance ) {
-		$defaults = array( 'title' => __('Recent Book Reviews', 'book-review'), 'count' => 3, 'image' => false );
+		$defaults = array( 'title' => __('Recent Book Reviews', 'book-review-library'), 'count' => 3, 'image' => false );
 		$instance = wp_parse_args((array) $instance, $defaults);
 
 		$values = array(
-				array('id' => false, 'text' => __('No', 'book-review')),
-				array('id' => true, 'text' => __('Yes', 'book-review')));
+				array('id' => false, 'text' => __('No', 'book-review-library')),
+				array('id' => true, 'text' => __('Yes', 'book-review-library')));
 
 		if ( isset( $instance['title'] ) ) { $title = apply_filters( 'widget_title', $instance['title'] ); } else { $title = $defaults['title']; }
 		if ( isset( $instance['count'] ) ) { $count = $instance['count']; } else { $count = $defaults['count']; }
 		if ( isset( $instance['image'] ) ) { $image = $instance['image']; } else { $image = $defaults['image']; }
 		?>
 		<p>
-			<label for="<?php echo $this->get_field_name('title'); ?>"><?php _e( 'Title:', 'book-review' ); ?></label>
+			<label for="<?php echo $this->get_field_name('title'); ?>"><?php _e( 'Title:', 'book-review-library' ); ?></label>
 			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
-			<span class="description"><?php _e('The title that displays above the widget.', 'book-review'); ?></span>
+			<span class="description"><?php _e('The title that displays above the widget.', 'book-review-library'); ?></span>
 		</p>
 		<p>
-			<label for="<?php echo $this->get_field_name('count'); ?>"><?php _e( 'Count:', 'book-review' ); ?></label>
+			<label for="<?php echo $this->get_field_name('count'); ?>"><?php _e( 'Count:', 'book-review-library' ); ?></label>
 			<input id="<?php echo $this->get_field_id('count'); ?>" name="<?php echo $this->get_field_name('count'); ?>" type="text" value="<?php echo esc_attr( $count ); ?>" size="3" /><br />
-			<span class="description"><?php _e( 'How many reviews to display.','book-review'); ?></span>
+			<span class="description"><?php _e( 'How many reviews to display.','book-review-library'); ?></span>
 		</p>
 		<p>
-			<label for="<?php echo $this->get_field_name('image'); ?>"><?php _e( 'Display Images:' ); ?></label>
+			<label for="<?php echo $this->get_field_name('image'); ?>"><?php _e( 'Display Images:', 'book-review-library' ); ?></label>
 			<?php echo the_select_box($this->get_field_name('image'), $values, $instance['image']); ?><br />
-			<span class="description"><?php _e('Display thumbnail images next to the titles?', 'book-review'); ?></span>
+			<span class="description"><?php _e('Display thumbnail images next to the titles?', 'book-review-library'); ?></span>
 		</p>
 		<?php
 	}

@@ -20,7 +20,7 @@ function book_reviews_review_author() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Review Authors', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Review Authors', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[review-author]" id="review-author">
 			<?php
@@ -31,7 +31,7 @@ function book_reviews_review_author() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[review-author]"><?php _e( 'Enable this if the person adding the book review is not the original author of the review.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[review-author]"><?php _e( 'Enable this if the person adding the book review is not the original author of the review.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -48,7 +48,7 @@ function book_reviews_reading_level() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Reading Level', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Reading Level', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[reading-level]" id="reading-level">
 			<?php
@@ -59,7 +59,7 @@ function book_reviews_reading_level() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[reading-level]"><?php _e( 'Enable this to display the reading level for the book.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[reading-level]"><?php _e( 'Enable this to display the reading level for the book.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -76,7 +76,7 @@ function book_reviews_subject() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Subject', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Subject', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[subject]" id="subject">
 			<?php
@@ -87,7 +87,7 @@ function book_reviews_subject() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[subject]"><?php _e( 'Enable this to tag the book with different subjects (unique from genres).', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[subject]"><?php _e( 'Enable this to tag the book with different subjects (unique from genres).', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -104,7 +104,7 @@ function book_reviews_illustrator() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Illustrator', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Illustrator', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[illustrator]" id="illustrator">
 			<?php
@@ -115,7 +115,7 @@ function book_reviews_illustrator() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[illustrator]"><?php _e( 'Enable this to add illustrators to book reviews.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[illustrator]"><?php _e( 'Enable this to add illustrators to book reviews.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -132,7 +132,7 @@ function book_reviews_awards() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Awards', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Awards', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[awards]" id="awards">
 			<?php
@@ -143,7 +143,7 @@ function book_reviews_awards() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[awards]"><?php _e( 'Enable this to add awards the book has received.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[awards]"><?php _e( 'Enable this to add awards the book has received.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -160,7 +160,7 @@ function book_reviews_series() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Series', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Series', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[series]" id="series">
 			<?php
@@ -171,7 +171,7 @@ function book_reviews_series() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[series]"><?php _e( 'Enable this to group books by series.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[series]"><?php _e( 'Enable this to group books by series.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -188,7 +188,7 @@ function book_reviews_rating() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Ratings', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Ratings', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[rating]" id="rating">
 			<?php
@@ -199,7 +199,7 @@ function book_reviews_rating() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[rating]"><?php _e( 'Enable this for star ratings.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[rating]"><?php _e( 'Enable this for star ratings.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -216,7 +216,7 @@ function book_reviews_stock() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Stock', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Stock', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[stock]" id="stock">
 			<?php
@@ -227,7 +227,7 @@ function book_reviews_stock() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[stock]"><?php _e( 'Enable this to display "In Stock"/"Out of Stock" information with the book review.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[stock]"><?php _e( 'Enable this to display "In Stock"/"Out of Stock" information with the book review.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -244,7 +244,7 @@ function book_reviews_title() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Display author with title', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Display author with title', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[title-filter]" id="title-filter">
 			<?php
@@ -255,7 +255,7 @@ function book_reviews_title() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[title-filter]"><?php _e( 'This disables the "by {Author Name}" link next to the book title. Disable this if getting HTML/formatting issues in your theme.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[title-filter]"><?php _e( 'This disables the "by {Author Name}" link next to the book title. Disable this if getting HTML/formatting issues in your theme.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
@@ -272,7 +272,7 @@ function book_reviews_comments() {
 	$defaults = book_reviews_option_defaults();
 	$options = get_option( 'book_reviews_settings', $defaults );
 	?>
-	<tr valign="top"><th scope="row"><?php _e( 'Comments on book reviews', 'book-review' ); ?></th>
+	<tr valign="top"><th scope="row"><?php _e( 'Comments on book reviews', 'book-review-library' ); ?></th>
 		<td>
 			<select name="book_reviews_settings[comments]" id="comments">
 			<?php
@@ -283,7 +283,7 @@ function book_reviews_comments() {
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[comments]"><?php _e( 'If enabled, allows visitors to comment on book reviews.', 'book-review' ); ?></label>
+			<label class="description" for="book_reviews_settings[comments]"><?php _e( 'If enabled, allows visitors to comment on book reviews.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php

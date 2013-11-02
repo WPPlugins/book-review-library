@@ -70,3 +70,9 @@
 
 		// add a shortcode
 		add_shortcode( 'book-reviews', array( $this, 'create_shortcode' ) );
+
+		// add a custom where parameter to search by ISBN
+		add_filter( 'posts_where', array( $this, 'search_by_isbn' ) );
+
+		// do i18n stuff
+		add_action( 'plugins_loaded', array( $this, 'setup_i18n' ) );

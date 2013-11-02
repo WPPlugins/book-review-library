@@ -122,22 +122,22 @@ function filter_book_review_single( $content ) {
 		$rev_auth_slug = $rev_auth->slug;
 		$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
 		$meta .= '<span class="author">';
-		$meta .= sprintf( __('Review by %s', 'book-review'), $author_string );
+		$meta .= sprintf( __('Review by %s', 'book-review-library'), $author_string );
 		$meta .= '</span><br />';
 	}
 	if ( has_term('', 'reading-level' ) ) {
 		$meta .= '<span class="reading-level">';
-		$meta .= sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
+		$meta .= sprintf( __('Reading Level: %s', 'book-review-library'), get_reading_level() );
 		$meta .= '<span><br />';
 	}
 	if ( !empty($options['stock']) ) {
 		if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
 			$meta .= '<span class="in-stock">';
-			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
+			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review-library' );
 			$meta .= '</span>';
 		} else {
 			$meta .= '<span class="out-of-stock">';
-			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
+			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review-library');
 			$meta .= '</span>';
 		}
 	}
@@ -147,25 +147,25 @@ function filter_book_review_single( $content ) {
 	$postmeta .= '<div class="post-data">';
 	if ( isset( $options['title-filter'] ) && !$options['title-filter'] && has_term('', 'book-author') ) {
 		$postmeta .= '<span class="book-author">';
-		$postmeta .= '<strong>' . __( 'Author:', 'book-review' ) . '</strong>&nbsp;';
+		$postmeta .= '<strong>' . __( 'Author:', 'book-review-library' ) . '</strong>&nbsp;';
 		$postmeta .= get_book_author();
 		$postmeta .= '</span><br />';
 	}
 	if ( has_term('','genre') ) {
-		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()) . '</span><br />';
+		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()) . '</span><br />';
 	}
 	if ( has_term('','series') ) {
-		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review' ), get_series()) . '</span>';
+		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()) . '</span>';
 	}
 	if ( has_term('','subject') ) {
-		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review'), get_subjects() ) . '</span><br />';
+		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ) . '</span><br />';
 	}
 	if ( has_term('','illustrator') ) {
-		$postmeta .= '<span class="illustrator">' . sprintf( __('<strong>Illustrated by</strong> %s', 'book-review'), get_illustrator() ) . '</span>';
+		$postmeta .= '<span class="illustrator">' . sprintf( __('<strong>Illustrated by</strong> %s', 'book-review-library'), get_illustrator() ) . '</span>';
 	}
 	$postmeta .= '</div>';
 
-	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
+	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode && !is_search() ) : // only do this if we're in the loop
 		return $awards . $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;
@@ -203,22 +203,22 @@ function filter_book_review_excerpt( $content ) {
 		$rev_auth_slug = $rev_auth->slug;
 		$author_string = '<a href="' . home_url() . '/?review-author=' . $rev_auth_slug . '/">' . get_review_author() . '</a>';
 		$meta .= '<span class="author">';
-		$meta .= sprintf( __('Review by %s', 'book-review'), $author_string );
+		$meta .= sprintf( __('Review by %s', 'book-review-library'), $author_string );
 		$meta .= '</span><br />';
 	}
 	if ( has_term('', 'reading-level' ) ) {
 		$meta .= '<span class="reading-level">';
-		$meta .= sprintf( __('Reading Level: %s', 'book-review'), get_reading_level() );
+		$meta .= sprintf( __('Reading Level: %s', 'book-review-library'), get_reading_level() );
 		$meta .= '<span><br />';
 	}
 	if ( !empty($options['stock']) ) {
 		if ( get_post_meta( $post->ID, 'book_in_stock', true ) ) {
 			$meta .= '<span class="in-stock">';
-			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review' );
+			$meta .=__( 'This book is <strong>in stock</strong>', 'book-review-library' );
 			$meta .= '</span>';
 		} else {
 			$meta .= '<span class="out-of-stock">';
-			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review');
+			$meta .= __('This book is <strong>currently checked out</strong>', 'book-review-library');
 			$meta .= '</span>';
 		}
 	}
@@ -228,25 +228,25 @@ function filter_book_review_excerpt( $content ) {
 	$postmeta .= '<div class="post-data">';
 	if ( isset( $options['title-filter'] ) && !$options['title-filter'] && has_term('', 'book-author') ) {
 		$postmeta .= '<span class="book-author">';
-		$postmeta .= '<strong>' . __( 'Author:', 'book-review' ) . '</strong>&nbsp;';
+		$postmeta .= '<strong>' . __( 'Author:', 'book-review-library' ) . '</strong>&nbsp;';
 		$postmeta .= get_book_author();
 		$postmeta .= '</span><br />';
 	}
 	if ( has_term('','genre') ) {
-		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review' ), get_genres()) . '</span><br />';
+		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()) . '</span><br />';
 	}
 	if ( has_term('','series') ) {
-		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review' ), get_series()) . '</span>';
+		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()) . '</span>';
 	}
 	if ( has_term('','subject') ) {
-		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review'), get_subjects() ) . '</span><br />';
+		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ) . '</span><br />';
 	}
 	if ( has_term('','illustrator') ) {
-		$postmeta .= '<span class="illustrator">' . sprintf( __('<strong>Illustrated by</strong> %s', 'book-review'), get_illustrator() ) . '</span>';
+		$postmeta .= '<span class="illustrator">' . sprintf( __('<strong>Illustrated by</strong> %s', 'book-review-library'), get_illustrator() ) . '</span>';
 	}
 	$postmeta .= '</div>';
 
-	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode ) : // only do this if we're in the loop
+	if ( ( 'book-review' == get_post_type() ) && in_the_loop() && !$is_book_review_shortcode && !is_search() ) : // only do this if we're in the loop
 		return $content . $meta . $postmeta;
 	else : // otherwise, don't do anything
 		return $content;
@@ -263,7 +263,7 @@ function filter_book_review_title( $title ) {
 	global $post;
 
 	if ( has_term('','book-author') && 'book-review' == get_post_type() && in_the_loop() ) {
-		$new_title = sprintf( __( '%s by %s', 'book-review' ), $title . '</a>', get_book_author() );
+		$new_title = sprintf( __( '%1$s by %2$s', 'book-review-library' ), $title . '</a>', get_book_author() );
 		return $new_title;
 	} else {
 		return $title;

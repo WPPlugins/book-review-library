@@ -3,8 +3,8 @@ Contributors: jazzs3quence
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AWM2TG
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
-Tested up to: 3.6
-Stable tag: 1.3.4
+Tested up to: 3.7.1
+Stable tag: 1.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -27,6 +27,10 @@ Theme developers haven't been forgotten either. If you want to customize the way
 Additionally, there are a number of template tags that can be used in your theme, which are found in `inc/func.php`.
 
 This plugin uses the [Genericons icon font](http://genericons.com) in both the dashboard and the front end to display the book icons and star ratings.
+
+= Translators! =
+
+Translators can collectively help work on translating this plugin at http://translations.museumthemes.com/projects/book-review-library. If you would like to help the translation process, [let me know](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/) and I'll get you added as a translator.
 
 = About this plugin =
 
@@ -80,6 +84,18 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.4 =
+* added new shortcode parameter: `format`. Accepted arguments are `format=full`, `format=excerpt` and `format=none` (default). This allows the user to control whether the full review or an excerpt of the review will display when using the shortcode.
+* fixed issue where text on the page always displayed under the shortcode content
+* fixed issue where librarian was not able to edit the options
+* added ISBN support -- you can now add ISBN codes and search by them
+* added support to search by other book metadata (author, genre, subject, reviewer, etc)
+* added full i18n support
+
+= 1.3.5 =
+* checks if role exists before removing caps on deactivation
+* moves the flush rewrite function to after the post type is registered
 
 = 1.3.4 =
 * flushes rewrite rules on activation. should resolve issues relating to posts not being viewable without re-saving the permalink settings.
