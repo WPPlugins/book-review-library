@@ -1511,7 +1511,7 @@ class Book_Reviews {
 						<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()); ?></span><br />
 					<?php } ?>
 					<?php if ( has_term('','series') ) { ?>
-						<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()); ?></span>
+						<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_book_series()); ?></span>
 					<?php } ?>
 					<?php if ( has_term('','subject') ) { ?>
 						<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ); ?></span><br />
@@ -1612,7 +1612,7 @@ class Book_Reviews {
 								<span class="genre"><?php echo sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()); ?></span><br />
 							<?php } ?>
 							<?php if ( has_term('','series') ) { ?>
-								<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()); ?></span>
+								<span class="series"><?php echo sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_book_series()); ?></span>
 							<?php } ?>
 							<?php if ( has_term('','subject') ) { ?>
 								<span class="subjects"><?php echo sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ); ?></span><br />

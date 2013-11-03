@@ -155,7 +155,7 @@ function filter_book_review_single( $content ) {
 		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()) . '</span><br />';
 	}
 	if ( has_term('','series') ) {
-		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()) . '</span>';
+		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_book_series()) . '</span>';
 	}
 	if ( has_term('','subject') ) {
 		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ) . '</span><br />';
@@ -236,7 +236,7 @@ function filter_book_review_excerpt( $content ) {
 		$postmeta .= '<span class="genre">' . sprintf( __( '<strong>Genre:</strong> %s', 'book-review-library' ), get_genres()) . '</span><br />';
 	}
 	if ( has_term('','series') ) {
-		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_series()) . '</span>';
+		$postmeta .= '<span class="series">' . sprintf(__( '<strong>Series:</strong> %s | ', 'book-review-library' ), get_book_series()) . '</span>';
 	}
 	if ( has_term('','subject') ) {
 		$postmeta .= '<span class="subjects">' . sprintf( __('<strong>Subjects:</strong> %s', 'book-review-library'), get_subjects() ) . '</span><br />';

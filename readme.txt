@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.7.1
-Stable tag: 1.4
+Stable tag: 1.4.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -84,6 +84,9 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.4.1 =
+* fixed issue where plugin could not be activated if Organize Series was installed
 
 = 1.4 =
 * added new shortcode parameter: `format`. Accepted arguments are `format=full`, `format=excerpt` and `format=none` (default). This allows the user to control whether the full review or an excerpt of the review will display when using the shortcode.

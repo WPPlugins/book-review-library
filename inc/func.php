@@ -337,7 +337,7 @@ function get_awards($before = null, $after = ', ', $forced = false) {
  * @param 	$forced 	boolean 	by default, if the item is the last in the list, the $after variable doesn't render. If $forced is set to TRUE it 									 will bypass this and render it anyway (e.g. if passing $before = '<li>' / $after = '</li>')
  * @return 	$series_list				sanitized string of the results
  */
-function get_series($before = null, $after = ', ', $forced = false) {
+function get_book_series($before = null, $after = ', ', $forced = false) {
 	global $post;
 	$seriess = get_the_terms( $post->ID, 'series' );
 	$series_list = null;
