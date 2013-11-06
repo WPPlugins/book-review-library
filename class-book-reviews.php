@@ -880,30 +880,30 @@ class Book_Reviews {
 			unset( $wp_meta_boxes['book-review']['normal']['core']['authordiv'] );
 
 			unset( $wp_meta_boxes['book-review']['side']['core']['book-authordiv'] );
-			add_meta_box( 'book-authordiv', __( 'Book Author', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'book-author' ) );
+			add_meta_box( 'book-authordiv', __( 'Book Author', 'book-review-library' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'book-author' ) );
 
 			if ( isset($options['illustrator']) && ($options['illustrator']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['illustratordiv'] );
-				add_meta_box( 'illustratordiv', __( 'Illustrator', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'illustrator' ) );
+				add_meta_box( 'illustratordiv', __( 'Illustrator', 'book-review-library' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'illustrator' ) );
 			}
 
 			if ( isset($options['series']) && ($options['series']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['seriesdiv'] );
-				add_meta_box( 'seriesdiv', __( 'Series', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'series' ) );
+				add_meta_box( 'seriesdiv', __( 'Series', 'book-review-library' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'series' ) );
 			}
 
 			if ( isset($options['reading-level']) && ($options['reading-level']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['tagsdiv-reading-level'] );
-				add_meta_box( 'tagsdiv-reading-level', __( 'Reading Level', 'book-review-library' ), 'post_tags_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'reading-level' ) );
+				add_meta_box( 'tagsdiv-reading-level', __( 'Reading Level', 'book-review-library' ), 'post_tags_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'reading-level' ) );
 			}
 
 			if ( isset($options['rating']) && ($options['rating']  == true) ) {
 				unset( $wp_meta_boxes['book-review']['side']['core']['ratingdiv'] );
-				add_meta_box( 'ratingdiv', __( 'Star Rating', 'book-review-library' ), 'post_categories_meta_box', 'book-review-library', 'normal', 'core', array( 'taxonomy' => 'rating' ) );
+				add_meta_box( 'ratingdiv', __( 'Star Rating', 'book-review-library' ), 'post_categories_meta_box', 'book-review', 'normal', 'core', array( 'taxonomy' => 'rating' ) );
 			}
 
-			remove_meta_box( 'postimagediv', 'book-review-library', 'side' );
-	    	add_meta_box('postimagediv', __('Book Cover', 'book-review-library'), 'post_thumbnail_meta_box', 'book-review-library', 'side', 'default');
+			remove_meta_box( 'postimagediv', 'book-review', 'side' );
+	    	add_meta_box('postimagediv', __('Book Cover', 'book-review-library'), 'post_thumbnail_meta_box', 'book-review', 'side', 'default');
 	    }
 	}
 
@@ -913,7 +913,7 @@ class Book_Reviews {
 	 * @since 	1.0.0
 	 */
 	public function book_reviews_meta_box() {
-		add_meta_box( 'book-reviews-meta', __('Additional Information', 'book-review-library'), array($this,'book_reviews_box'), 'book-review-library', 'normal', 'default' );
+		add_meta_box( 'book-reviews-meta', __('Additional Information', 'book-review-library'), array($this,'book_reviews_box'), 'book-review', 'normal', 'default' );
 	}
 
 	/**
