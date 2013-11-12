@@ -1,0 +1,818 @@
+# Translation of Book Review Library in Hungarian
+# This file is distributed under the same license as the Book Review Library package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2013-11-12 10:54-0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 1.5.7\n"
+"Project-Id-Version: Book Review Library\n"
+"POT-Creation-Date: \n"
+"Last-Translator: Chris Reynolds <chris@jazzsequence.com>\n"
+"Language-Team: Ignácz József <chris@arcanepalette.com>\n"
+"Language: hu_HU\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n;_x;_ex\n"
+
+#: ../class-book-reviews.php:1456 ../class-book-reviews.php:1557
+#: ../inc/widgets.php:82 ../inc/widgets.php:127 ../inc/widgets.php:225
+#: ../views/public.php:266
+msgid "%1$s by %2$s"
+msgstr "%1$s | %2$s"
+
+#: ../class-book-reviews.php:663
+msgid "Add or remove Illustrators"
+msgstr "Illusztrátorok hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:664
+msgid "Choose from the most used Illustrators"
+msgstr "Választás az illusztrátorok közül"
+
+#: ../class-book-reviews.php:696 ../class-book-reviews.php:698
+#: ../class-book-reviews.php:712 ../class-book-reviews.php:1028
+#: ../views/setup-options.php:135
+msgid "Awards"
+msgstr "Díjak"
+
+#: ../class-book-reviews.php:699
+msgid "Award"
+msgstr "Díj"
+
+#: ../class-book-reviews.php:700
+msgid "Search Awards"
+msgstr "Díj keresése"
+
+#: ../class-book-reviews.php:701
+msgid "Popular Awards"
+msgstr "Népszerű díjak"
+
+#: ../class-book-reviews.php:702
+msgid "All Awards"
+msgstr "Minden díj"
+
+#: ../class-book-reviews.php:705
+msgid "Edit Award"
+msgstr "Díjak szerkesztése"
+
+#: ../class-book-reviews.php:706
+msgid "Update Award"
+msgstr "Díj frissítése"
+
+#: ../class-book-reviews.php:707
+msgid "Add New Award"
+msgstr "Új díj"
+
+#: ../class-book-reviews.php:708
+msgid "New Award Name"
+msgstr "Új díj neve"
+
+#: ../class-book-reviews.php:709
+msgid "Separate Awards with commas"
+msgstr "Díjak elválasztása vesszővel"
+
+#: ../class-book-reviews.php:710
+msgid "Add or remove Awards"
+msgstr "Díjak hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:711
+msgid "Choose from the most used Awards"
+msgstr "Választás az eddigi díjak közül"
+
+#: ../class-book-reviews.php:743 ../class-book-reviews.php:745
+#: ../class-book-reviews.php:746 ../class-book-reviews.php:759
+#: ../class-book-reviews.php:900 ../class-book-reviews.php:1012
+#: ../views/setup-options.php:163
+msgid "Series"
+msgstr "Sorozatok"
+
+#: ../class-book-reviews.php:747
+msgid "Search Series"
+msgstr "Sorozatok keresése"
+
+#: ../class-book-reviews.php:748
+msgid "Popular Series"
+msgstr "Népszerű sorozatok"
+
+#: ../class-book-reviews.php:749
+msgid "All Series"
+msgstr "Minden sorozat"
+
+#: ../class-book-reviews.php:752
+msgid "Edit Series"
+msgstr "Sorozatok szerkesztése"
+
+#: ../class-book-reviews.php:753
+msgid "Update Series"
+msgstr "Sorozatok frissítése"
+
+#: ../class-book-reviews.php:754
+msgid "Add New Series"
+msgstr "Új sorozat hozzáadása"
+
+#: ../class-book-reviews.php:755
+msgid "New Series Name"
+msgstr "Új sorozat név"
+
+#: ../class-book-reviews.php:756
+msgid "Separate Series with commas"
+msgstr "Sorozatok elválasztása vesszővel"
+
+#: ../class-book-reviews.php:757
+msgid "Add or remove Series"
+msgstr "Sorozat hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:758
+msgid "Choose from the most used Series"
+msgstr "Választás a legtöbbet használt sorozatokból"
+
+#: ../class-book-reviews.php:790 ../class-book-reviews.php:792
+#: ../class-book-reviews.php:806
+msgid "Star Ratings"
+msgstr "Értékelés"
+
+#: ../class-book-reviews.php:793
+msgid "Star"
+msgstr "Csillag"
+
+#: ../class-book-reviews.php:794
+msgid "Search Ratings"
+msgstr "Értékelés keresése"
+
+#: ../class-book-reviews.php:795
+msgid "Popular Ratings"
+msgstr "Népszerű értékelések"
+
+#: ../class-book-reviews.php:796
+msgid "Stars"
+msgstr "Csillagok"
+
+#: ../class-book-reviews.php:799
+msgid "Edit Rating"
+msgstr "Értékelés szerkesztése"
+
+#: ../class-book-reviews.php:800
+msgid "Update Rating"
+msgstr "Értékelés frissítése"
+
+#: ../class-book-reviews.php:801
+msgid "Add New Rating"
+msgstr "Új értékelés hozzáadása"
+
+#: ../class-book-reviews.php:802
+msgid "New Rating Name"
+msgstr "Új értékelés neve"
+
+#: ../class-book-reviews.php:803
+msgid "Separate Star Ratings with commas"
+msgstr "Értékelések elválasztása vesszővel"
+
+#: ../class-book-reviews.php:804
+msgid "Add or remove Star Ratings"
+msgstr "Értékelés hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:805
+msgid "Choose from the most used Star Ratings"
+msgstr "Választás a legtöbbet használt értékelésekből"
+
+#: ../class-book-reviews.php:837 ../inc/func.php:221
+msgid "Zero stars"
+msgstr "Nulla csillag"
+
+#: ../class-book-reviews.php:841
+msgid "One star"
+msgstr "Egy csillag"
+
+#: ../class-book-reviews.php:845
+msgid "Two stars"
+msgstr "Két csillag"
+
+#: ../class-book-reviews.php:849
+msgid "Three stars"
+msgstr "Három csillag"
+
+#: ../class-book-reviews.php:853
+msgid "Four stars"
+msgstr "Négy csillag"
+
+#: ../class-book-reviews.php:857
+msgid "Five stars"
+msgstr "Öt csillag"
+
+#: ../class-book-reviews.php:891
+msgid "Book Author"
+msgstr "Könyv szerzője"
+
+#: ../class-book-reviews.php:910
+msgid "Star Rating"
+msgstr "Értékelés"
+
+#: ../class-book-reviews.php:914
+msgid "Book Cover"
+msgstr "Könyv borítója"
+
+#: ../class-book-reviews.php:924
+msgid "Additional Information"
+msgstr "További információk"
+
+#: ../class-book-reviews.php:943
+msgid "ISBN:"
+msgstr "ISBN:"
+
+#: ../class-book-reviews.php:949
+msgid "In stock?"
+msgstr "Raktáron?"
+
+#: ../class-book-reviews.php:952
+msgid "Book is in stock"
+msgstr "A könyv raktáron van"
+
+#: ../class-book-reviews.php:953
+msgid "Book out of stock"
+msgstr "A könyv elfogyott"
+
+#: ../class-book-reviews.php:960
+msgid "Upload Award Image"
+msgstr "Díj képének feltöltése"
+
+#: ../class-book-reviews.php:993
+msgid "Set featured image"
+msgstr "Kimelet kép beállítása"
+
+#: ../class-book-reviews.php:993
+msgid "Select Book Cover"
+msgstr "Könyv borítójának kiválasztása"
+
+#: ../class-book-reviews.php:1006
+msgid "Title"
+msgstr "Cím"
+
+#: ../class-book-reviews.php:1032
+msgid "Rating"
+msgstr "Értékelés"
+
+#: ../class-book-reviews.php:1072
+msgid "No authors found"
+msgstr "Nem találtam szerzőt"
+
+#: ../class-book-reviews.php:1126
+msgid "No series found"
+msgstr "Nem találtam sorozatot"
+
+#: ../class-book-reviews.php:1153
+msgid "No illustrators found"
+msgstr "Nem találtam illusztrátort"
+
+#: ../class-book-reviews.php:1180
+msgid "No subjects found"
+msgstr "Nem találtam témát"
+
+#: ../class-book-reviews.php:1207
+msgid "No reading level found"
+msgstr "Nem találtam olvasási szintet"
+
+#: ../class-book-reviews.php:1234
+msgid "No awards found"
+msgstr "Nem találtam díjat"
+
+#: ../class-book-reviews.php:1266 ../class-book-reviews.php:1279
+msgid "No rating found"
+msgstr "Nem találtam értékelést"
+
+#: ../class-book-reviews.php:1494 ../class-book-reviews.php:1595
+#: ../views/public.php:125 ../views/public.php:206
+msgid "Review by %s"
+msgstr "Áttekintés: %s"
+
+#: ../class-book-reviews.php:1499 ../class-book-reviews.php:1600
+#: ../views/public.php:130 ../views/public.php:211
+msgid "Reading Level: %s"
+msgstr "Olvasási szint: %s"
+
+#: ../class-book-reviews.php:1505 ../class-book-reviews.php:1606
+#: ../views/public.php:136 ../views/public.php:217
+msgid "This book is <strong>in stock</strong>"
+msgstr "A könyv <strong>raktáron van</strong>"
+
+#: ../class-book-reviews.php:1509 ../class-book-reviews.php:1610
+#: ../views/public.php:140 ../views/public.php:221
+msgid "This book is <strong>currently checked out</strong>"
+msgstr "A könyv <strong>előjegyzés alatt van</strong>"
+
+#: ../class-book-reviews.php:1516 ../class-book-reviews.php:1617
+msgid "<strong>Author:</strong> %s"
+msgstr "<strong>Szerző:</strong> %s"
+
+#: ../class-book-reviews.php:1519 ../class-book-reviews.php:1620
+#: ../views/public.php:155 ../views/public.php:236
+msgid "<strong>Genre:</strong> %s"
+msgstr "<strong>Műfaj:</strong> %s"
+
+#: ../class-book-reviews.php:1522 ../class-book-reviews.php:1623
+#: ../views/public.php:158 ../views/public.php:239
+msgid "<strong>Series:</strong> %s | "
+msgstr "<strong>Sorozat:</strong> %s | "
+
+#: ../class-book-reviews.php:1525 ../class-book-reviews.php:1626
+#: ../views/public.php:161 ../views/public.php:242
+msgid "<strong>Subjects:</strong> %s"
+msgstr "<strong>Téma:</strong> %s"
+
+#: ../class-book-reviews.php:1528 ../class-book-reviews.php:1629
+#: ../views/public.php:164 ../views/public.php:245
+msgid "<strong>Illustrated by</strong> %s"
+msgstr "<strong>Illusztrátor: </strong> %s"
+
+#: ../inc/func.php:413
+msgid "Enabled"
+msgstr "Engedélyezve"
+
+#: ../inc/func.php:417
+msgid "Disabled"
+msgstr "Tiltva"
+
+#: ../inc/widgets.php:19
+msgid ""
+"Displays a list of related books by common taxonomies. This widget only "
+"displays when viewing a single book review or a book review archive."
+msgstr ""
+"Megmutatja a kapcsolódó könyvek rendszerét. Ez a widget csak akkor látszik, "
+"amikor egy könyv jelenik meg, vagy az archivumban."
+
+#: ../inc/widgets.php:34 ../inc/widgets.php:141
+msgid "Similar Books"
+msgstr "Hasonló könyvek"
+
+#: ../inc/widgets.php:89
+msgid "No similar books were found."
+msgstr "Nem található az adatbázisban hasonló könyv."
+
+#: ../inc/widgets.php:145 ../inc/widgets.php:245
+msgid "No"
+msgstr "Nem"
+
+#: ../inc/widgets.php:146 ../inc/widgets.php:246
+msgid "Yes"
+msgstr "Igen"
+
+#: ../inc/widgets.php:153 ../inc/widgets.php:253
+msgid "Title:"
+msgstr "Cím:"
+
+#: ../inc/widgets.php:155 ../inc/widgets.php:255
+msgid "The title that displays above the widget."
+msgstr "A cím, amely a widget tetején megjeneik."
+
+#: ../inc/widgets.php:158 ../inc/widgets.php:258
+msgid "Count:"
+msgstr "Számláló:"
+
+#: ../inc/widgets.php:160 ../inc/widgets.php:260
+msgid "How many reviews to display."
+msgstr "Hány értékelés található."
+
+#: ../inc/widgets.php:163 ../inc/widgets.php:263
+msgid "Display Images:"
+msgstr "Képek megjelenítése:"
+
+#: ../inc/widgets.php:165 ../inc/widgets.php:265
+msgid "Display thumbnail images next to the titles?"
+msgstr "Képek megjelenítése közvetlenül a cím mellett?"
+
+#: ../inc/widgets.php:187
+msgid "Displays a list of recent book reviews."
+msgstr "Utolsóként rögzített könyvek listája."
+
+#: ../inc/widgets.php:191 ../inc/widgets.php:198 ../inc/widgets.php:241
+msgid "Recent Book Reviews"
+msgstr "Utolsóként rögzített könyvek"
+
+#: ../inc/widgets.php:235
+msgid "No books were found."
+msgstr "Nem találtam könyveket."
+
+#: ../views/admin.php:23
+msgid "Book Review options saved"
+msgstr "Book Review beállításai mentve"
+
+#: ../views/admin.php:34
+msgid "Save Options"
+msgstr "Beállítások mentése"
+
+#: ../views/public.php:150 ../views/public.php:231
+msgid "Author:"
+msgstr "Szerző:"
+
+#: ../views/setup-options.php:34
+msgid ""
+"Enable this if the person adding the book review is not the original author "
+"of the review."
+msgstr "Engedélyezd, ha bekapcsolod a szerző mezőt."
+
+#: ../views/setup-options.php:62
+msgid "Enable this to display the reading level for the book."
+msgstr "Engedélyezd, ha bekapcsolod az olvasási szint mezőt."
+
+#: ../views/setup-options.php:90
+msgid ""
+"Enable this to tag the book with different subjects (unique from genres)."
+msgstr "Engedélyezd, ha engedélyezed a téma mezőt."
+
+#: ../views/setup-options.php:118
+msgid "Enable this to add illustrators to book reviews."
+msgstr "Engedélyezd, ha bekapcsolod az illusztrátor mezőt."
+
+#: ../views/setup-options.php:146
+msgid "Enable this to add awards the book has received."
+msgstr "Engedélyezd, ha bekapcsolod a díjak mezőt."
+
+#: ../views/setup-options.php:174
+msgid "Enable this to group books by series."
+msgstr "Engedélyezd, ha bekapcsolod a sorozatok mezőt."
+
+#: ../views/setup-options.php:191
+msgid "Ratings"
+msgstr "Értékelés"
+
+#: ../views/setup-options.php:202
+msgid "Enable this for star ratings."
+msgstr "Engedélyezd az értékeléshez."
+
+#: ../views/setup-options.php:219
+msgid "Stock"
+msgstr "Raktár állapota"
+
+#: ../views/setup-options.php:230
+msgid ""
+"Enable this to display \"In Stock\"/\"Out of Stock\" information with the "
+"book review."
+msgstr "Engedélyezd a \"Raktáron/Elfogyott\" információk megjelenítéséhez."
+
+#: ../views/setup-options.php:247
+msgid "Display author with title"
+msgstr "Szerző megjelenítése címmel"
+
+#: ../views/setup-options.php:258
+msgid ""
+"This disables the \"by {Author Name}\" link next to the book title. Disable "
+"this if getting HTML/formatting issues in your theme."
+msgstr ""
+"Az opció letiltja a \"{Szerző neve}\" linket a könyv címe melett. Tiltsd le, "
+"ha HML/formázási gondok merültek fel."
+
+#: ../views/setup-options.php:275
+msgid "Comments on book reviews"
+msgstr "Megjegyzések engedélyezése"
+
+#: ../views/setup-options.php:286
+msgid "If enabled, allows visitors to comment on book reviews."
+msgstr "Engedélyezd, ha bekapcsolod a megjegyzéseket."
+
+#: ../class-book-reviews.php:105
+msgid "Librarian"
+msgstr "Könyvtáros"
+
+#: ../class-book-reviews.php:128
+msgid "Book Reviewer"
+msgstr "Könyv véleményezője"
+
+#: ../class-book-reviews.php:317
+msgid "Book Reviews Options"
+msgstr "Könyvtáros beállításai"
+
+#: ../class-book-reviews.php:318
+msgid "Options"
+msgstr "Beállítások"
+
+#: ../class-book-reviews.php:369 ../class-book-reviews.php:379
+msgid "Book Reviews"
+msgstr "Könyvtáros"
+
+#: ../class-book-reviews.php:370
+msgid "Book Review"
+msgstr "Könyvtáros"
+
+#: ../class-book-reviews.php:371
+msgid "Add New"
+msgstr "Új könyv"
+
+#: ../class-book-reviews.php:372
+msgid "Add New Book Review"
+msgstr "Új könyv hozzáadása"
+
+#: ../class-book-reviews.php:373
+msgid "Edit Review"
+msgstr "Értékelés szerkesztése"
+
+#: ../class-book-reviews.php:374
+msgid "New Book Review"
+msgstr "Új könyv értékelése"
+
+#: ../class-book-reviews.php:375
+msgid "View Book Review"
+msgstr "Könyv értékelése"
+
+#: ../class-book-reviews.php:376
+msgid "Search Book Reviews"
+msgstr "Könyv értékelésének keresése"
+
+#: ../class-book-reviews.php:377
+msgid "No book reviews found"
+msgstr "Nem találtam könyv értékeléseket"
+
+#: ../class-book-reviews.php:378
+msgid "No book reviews found in Trash"
+msgstr "Nem találtam a Lomtárban értékeléseket"
+
+#: ../class-book-reviews.php:411 ../class-book-reviews.php:413
+#: ../class-book-reviews.php:428
+msgid "Genres"
+msgstr "Műfajok"
+
+#: ../class-book-reviews.php:414 ../class-book-reviews.php:1008
+msgid "Genre"
+msgstr "Műfaj"
+
+#: ../class-book-reviews.php:415
+msgid "Search Genres"
+msgstr "Műfaj keresése"
+
+#: ../class-book-reviews.php:416
+msgid "Popular Genres"
+msgstr "Népszerű műfajok"
+
+#: ../class-book-reviews.php:417
+msgid "All Genres"
+msgstr "Minden műfaj"
+
+#: ../class-book-reviews.php:420
+msgid "Edit Genre"
+msgstr "Műfaj szerkesztése"
+
+#: ../class-book-reviews.php:421
+msgid "Update Genre"
+msgstr "Műfaj frissítése"
+
+#: ../class-book-reviews.php:422
+msgid "Add New Genre"
+msgstr "Új műfaj"
+
+#: ../class-book-reviews.php:423
+msgid "New Genre Name"
+msgstr "Új műfaj név"
+
+#: ../class-book-reviews.php:424
+msgid "Separate genres with commas"
+msgstr "Műfajok felsorolása vesszővel elválasztva"
+
+#: ../class-book-reviews.php:425
+msgid "Add or remove genres"
+msgstr "Műfaj hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:426
+msgid "Choose from the most used genres"
+msgstr "Választás az előző műfajokból"
+
+#: ../class-book-reviews.php:427 ../class-book-reviews.php:1099
+msgid "No genres found"
+msgstr "Nincsenek műfajok"
+
+#: ../class-book-reviews.php:460 ../class-book-reviews.php:462
+#: ../class-book-reviews.php:463
+msgid "Review Author"
+msgstr "Értékelés"
+
+#: ../class-book-reviews.php:464
+msgid "Search Review Authors"
+msgstr "Értékelés keresése"
+
+#: ../class-book-reviews.php:465
+msgid "Popular Review Authors"
+msgstr "Népszerű értékelések"
+
+#: ../class-book-reviews.php:466
+msgid "All Review Authors"
+msgstr "Minden értékelés"
+
+#: ../class-book-reviews.php:469
+msgid "Edit Review Author"
+msgstr "Értékelés szerkesztése"
+
+#: ../class-book-reviews.php:470
+msgid "Update Review Author"
+msgstr "Értékelése frissítése"
+
+#: ../class-book-reviews.php:471
+msgid "Add New Review Author"
+msgstr "Új értékelés"
+
+#: ../class-book-reviews.php:472
+msgid "New Review Author Name"
+msgstr "Új értékelés neve"
+
+#: ../class-book-reviews.php:473
+msgid "Separate Review Authors with commas"
+msgstr "Értékelések felsorolása vesszővel elválasztva"
+
+#: ../class-book-reviews.php:474
+msgid "Add or remove Review Authors"
+msgstr "Értékelések hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:475
+msgid "Choose from the most used Review Authors"
+msgstr "Választás az eddigi értékelések közül"
+
+#: ../class-book-reviews.php:476 ../views/setup-options.php:23
+msgid "Review Authors"
+msgstr "Értékelések"
+
+#: ../class-book-reviews.php:508 ../class-book-reviews.php:510
+#: ../class-book-reviews.php:524
+msgid "Book Authors"
+msgstr "Könyvek szerzői"
+
+#: ../class-book-reviews.php:511 ../class-book-reviews.php:1007
+msgid "Author"
+msgstr "Szerző"
+
+#: ../class-book-reviews.php:512
+msgid "Search Book Authors"
+msgstr "Szerző keresése"
+
+#: ../class-book-reviews.php:513
+msgid "Popular Book Authors"
+msgstr "Népszerű szerzők"
+
+#: ../class-book-reviews.php:514
+msgid "All Book Authors"
+msgstr "Minden szerző"
+
+#: ../class-book-reviews.php:517
+msgid "Edit Author"
+msgstr "Szerző szerkesztése"
+
+#: ../class-book-reviews.php:518
+msgid "Update Author"
+msgstr "Szerző frissítése"
+
+#: ../class-book-reviews.php:519
+msgid "Add New Author"
+msgstr "Új szerző"
+
+#: ../class-book-reviews.php:520
+msgid "New Author Name"
+msgstr "Új szerző név"
+
+#: ../class-book-reviews.php:521
+msgid "Separate Book Authors with commas"
+msgstr "Szerzők felsorolása vesszővel elválasztva"
+
+#: ../class-book-reviews.php:522
+msgid "Add or remove Book Authors"
+msgstr "Szerzők hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:523
+msgid "Choose from the most used Book Authors"
+msgstr "Választás az eddigi szerzők közül"
+
+#: ../class-book-reviews.php:555 ../class-book-reviews.php:557
+#: ../class-book-reviews.php:558 ../class-book-reviews.php:905
+#: ../class-book-reviews.php:1024 ../views/setup-options.php:51
+msgid "Reading Level"
+msgstr "Olvasási szint"
+
+#: ../class-book-reviews.php:559
+msgid "Search Reading Levels"
+msgstr "Olvasási szint keresése"
+
+#: ../class-book-reviews.php:560
+msgid "Popular Reading Levels"
+msgstr "Népszerű olvasási szintek"
+
+#: ../class-book-reviews.php:561
+msgid "All Reading Levels"
+msgstr "Minden olvasási szint"
+
+#: ../class-book-reviews.php:564
+msgid "Edit Reading Level"
+msgstr "Olvasási szint szerkesztése"
+
+#: ../class-book-reviews.php:565
+msgid "Update Reading Level"
+msgstr "Olvasási szint frissítése"
+
+#: ../class-book-reviews.php:566
+msgid "Add New Reading Level"
+msgstr "Új olvasási szint"
+
+#: ../class-book-reviews.php:567
+msgid "New Reading Level Name"
+msgstr "Új olvasási szint név"
+
+#: ../class-book-reviews.php:568
+msgid "Separate Reading Levels with commas"
+msgstr "Olvasási szintek felsorolása vesszővel elválasztva"
+
+#: ../class-book-reviews.php:569
+msgid "Add or remove Reading Levels"
+msgstr "Olvasási szint hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:570
+msgid "Choose from the most used Reading Levels"
+msgstr "Olvasási szint választása az eddigiek közül"
+
+#: ../class-book-reviews.php:571
+msgid "Reading Levels"
+msgstr "Olvasási szintek"
+
+#: ../class-book-reviews.php:602 ../class-book-reviews.php:604
+#: ../class-book-reviews.php:618 ../class-book-reviews.php:1020
+msgid "Subjects"
+msgstr "Témák"
+
+#: ../class-book-reviews.php:605 ../views/setup-options.php:79
+msgid "Subject"
+msgstr "Téma"
+
+#: ../class-book-reviews.php:606
+msgid "Search Subjects"
+msgstr "Témák keresése"
+
+#: ../class-book-reviews.php:607
+msgid "Popular Subjects"
+msgstr "Népszerű témák"
+
+#: ../class-book-reviews.php:608
+msgid "All Subjects"
+msgstr "Minden téma"
+
+#: ../class-book-reviews.php:611
+msgid "Edit Subject"
+msgstr "Téma szerkesztése"
+
+#: ../class-book-reviews.php:612
+msgid "Update Subject"
+msgstr "Téma frissítése"
+
+#: ../class-book-reviews.php:613
+msgid "Add New Subject"
+msgstr "Új téma"
+
+#: ../class-book-reviews.php:614
+msgid "New Subject Name"
+msgstr "Új téma név"
+
+#: ../class-book-reviews.php:615
+msgid "Separate Subjects with commas"
+msgstr "Témák felsorolása vesszővel elválasztva"
+
+#: ../class-book-reviews.php:616
+msgid "Add or remove Subjects"
+msgstr "Témák hozzáadása vagy eltávolítása"
+
+#: ../class-book-reviews.php:617
+msgid "Choose from the most used Subjects"
+msgstr "Téma választása az eddigiek közül"
+
+#: ../class-book-reviews.php:649 ../class-book-reviews.php:651
+#: ../class-book-reviews.php:665
+msgid "Illustrators"
+msgstr "Illusztrátorok"
+
+#: ../class-book-reviews.php:652 ../class-book-reviews.php:895
+#: ../class-book-reviews.php:1016 ../views/setup-options.php:107
+msgid "Illustrator"
+msgstr "Illusztrátor"
+
+#: ../class-book-reviews.php:653
+msgid "Search Illustrators"
+msgstr "Illusztrátor keresése"
+
+#: ../class-book-reviews.php:654
+msgid "Popular Illustrators"
+msgstr "Népszerű illusztrátorok"
+
+#: ../class-book-reviews.php:655
+msgid "All Illustrators"
+msgstr "Minden illusztrátor"
+
+#: ../class-book-reviews.php:658
+msgid "Edit Illustrator"
+msgstr "Illusztrátor szerkesztése"
+
+#: ../class-book-reviews.php:659
+msgid "Update Illustrator"
+msgstr "Illusztrátor frissítése"
+
+#: ../class-book-reviews.php:660
+msgid "Add New Illustrator"
+msgstr "Új illusztrátor"
+
+#: ../class-book-reviews.php:661
+msgid "New Illustrator Name"
+msgstr "Új illusztrátor név"
+
+#: ../class-book-reviews.php:662
+msgid "Separate Illustrators with commas"
+msgstr "Illusztrátorok felsorolása vesszővel elválasztva"

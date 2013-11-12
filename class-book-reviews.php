@@ -24,7 +24,7 @@ class Book_Reviews {
 	 *
 	 * @var     string
 	 */
-	protected $version = '1.4.3';
+	protected $version = '1.4.4';
 
 	/**
 	 * Unique identifier for your plugin.
@@ -473,7 +473,7 @@ class Book_Reviews {
 				'separate_items_with_commas' => __( 'Separate Review Authors with commas', 'book-review-library' ),
 				'add_or_remove_items' => __( 'Add or remove Review Authors', 'book-review-library' ),
 				'choose_from_most_used' => __( 'Choose from the most used Review Authors', 'book-review-library' ),
-				'menu_name' => __( 'Review Authors' ),
+				'menu_name' => __( 'Review Authors', 'book-review-library' ),
 			),
 			'public' => true,
 			'show_in_nav_menus' => true,

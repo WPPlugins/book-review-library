@@ -1,0 +1,817 @@
+# Translation of Book Review Library in French (France)
+# This file is distributed under the same license as the Book Review Library package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2013-11-12 13:52-0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Poedit 1.5.7\n"
+"Project-Id-Version: Book Review Library\n"
+"POT-Creation-Date: \n"
+"Last-Translator: Chris Reynolds <chris@jazzsequence.com>\n"
+"Language-Team: Claire Idrac <chris@arcanepalette.com>\n"
+"Language: fr_FR\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n;_x;_ex\n"
+
+#: ../class-book-reviews.php:1456 ../class-book-reviews.php:1557
+#: ../inc/widgets.php:82 ../inc/widgets.php:127 ../inc/widgets.php:225
+#: ../views/public.php:266
+msgid "%1$s by %2$s"
+msgstr ""
+
+#: ../class-book-reviews.php:663
+msgid "Add or remove Illustrators"
+msgstr "Ajouter ou Supprimer Illustrateurs"
+
+#: ../class-book-reviews.php:664
+msgid "Choose from the most used Illustrators"
+msgstr "Choisir parmi les illustrateurs les plus utilisés"
+
+#: ../class-book-reviews.php:696 ../class-book-reviews.php:698
+#: ../class-book-reviews.php:712 ../class-book-reviews.php:1028
+#: ../views/setup-options.php:135
+msgid "Awards"
+msgstr "Récompenses"
+
+#: ../class-book-reviews.php:699
+msgid "Award"
+msgstr "Récompense"
+
+#: ../class-book-reviews.php:700
+msgid "Search Awards"
+msgstr "Chercher une Récompense"
+
+#: ../class-book-reviews.php:701
+msgid "Popular Awards"
+msgstr "Récompenses Populaires"
+
+#: ../class-book-reviews.php:702
+msgid "All Awards"
+msgstr "Toutes les Récompenses"
+
+#: ../class-book-reviews.php:705
+msgid "Edit Award"
+msgstr "Modifier Récompense"
+
+#: ../class-book-reviews.php:706
+msgid "Update Award"
+msgstr "Mettre à jour la Récompense"
+
+#: ../class-book-reviews.php:707
+msgid "Add New Award"
+msgstr "Ajouter une Nouvelle Récompense"
+
+#: ../class-book-reviews.php:708
+msgid "New Award Name"
+msgstr "Nom de la nouvelle Récompense"
+
+#: ../class-book-reviews.php:709
+msgid "Separate Awards with commas"
+msgstr "Séparer les Récompenses avec des virgules"
+
+#: ../class-book-reviews.php:710
+msgid "Add or remove Awards"
+msgstr "Ajouter ou Supprimer des Récompenses"
+
+#: ../class-book-reviews.php:711
+msgid "Choose from the most used Awards"
+msgstr "Choisir parmi les Récompenses les plus utilisées"
+
+#: ../class-book-reviews.php:743 ../class-book-reviews.php:745
+#: ../class-book-reviews.php:746 ../class-book-reviews.php:759
+#: ../class-book-reviews.php:900 ../class-book-reviews.php:1012
+#: ../views/setup-options.php:163
+msgid "Series"
+msgstr "Séries"
+
+#: ../class-book-reviews.php:747
+msgid "Search Series"
+msgstr "Chercher une Série"
+
+#: ../class-book-reviews.php:748
+msgid "Popular Series"
+msgstr "Séries Populaires"
+
+#: ../class-book-reviews.php:749
+msgid "All Series"
+msgstr "Toutes les Séries"
+
+#: ../class-book-reviews.php:752
+msgid "Edit Series"
+msgstr "Modifier Série"
+
+#: ../class-book-reviews.php:753
+msgid "Update Series"
+msgstr "Mettre à jour la Série"
+
+#: ../class-book-reviews.php:754
+msgid "Add New Series"
+msgstr "Ajouter une Nouvelle Série"
+
+#: ../class-book-reviews.php:755
+msgid "New Series Name"
+msgstr "Nom de la Nouvelle Série"
+
+#: ../class-book-reviews.php:756
+msgid "Separate Series with commas"
+msgstr "Séparez les Séries avec des virgules"
+
+#: ../class-book-reviews.php:757
+msgid "Add or remove Series"
+msgstr "Ajouter ou Supprimer une Série"
+
+#: ../class-book-reviews.php:758
+msgid "Choose from the most used Series"
+msgstr "Choisir parmi les Séries les plus utilisées"
+
+#: ../class-book-reviews.php:790 ../class-book-reviews.php:792
+#: ../class-book-reviews.php:806
+msgid "Star Ratings"
+msgstr "Nombre d'étoiles"
+
+#: ../class-book-reviews.php:793
+msgid "Star"
+msgstr "Étoile"
+
+#: ../class-book-reviews.php:794
+msgid "Search Ratings"
+msgstr "Chercher une note"
+
+#: ../class-book-reviews.php:795
+msgid "Popular Ratings"
+msgstr "Notes Populaire"
+
+#: ../class-book-reviews.php:796
+msgid "Stars"
+msgstr "Étoiles"
+
+#: ../class-book-reviews.php:799
+msgid "Edit Rating"
+msgstr "Modifier la Note"
+
+#: ../class-book-reviews.php:800
+msgid "Update Rating"
+msgstr "Mettre à jour la Note"
+
+#: ../class-book-reviews.php:801
+msgid "Add New Rating"
+msgstr "Ajouter une Note"
+
+#: ../class-book-reviews.php:802
+msgid "New Rating Name"
+msgstr "Nom de la Nouvelle Note"
+
+#: ../class-book-reviews.php:803
+msgid "Separate Star Ratings with commas"
+msgstr "Séparez les Notes avec des virgules"
+
+#: ../class-book-reviews.php:804
+msgid "Add or remove Star Ratings"
+msgstr "Ajouter ou Modifier une Note"
+
+#: ../class-book-reviews.php:805
+msgid "Choose from the most used Star Ratings"
+msgstr "Choisir parmi les Notes les plus utilisées"
+
+#: ../class-book-reviews.php:837 ../inc/func.php:221
+msgid "Zero stars"
+msgstr "Aucune étoile"
+
+#: ../class-book-reviews.php:841
+msgid "One star"
+msgstr "Une étoile"
+
+#: ../class-book-reviews.php:845
+msgid "Two stars"
+msgstr "Deux étoiles"
+
+#: ../class-book-reviews.php:849
+msgid "Three stars"
+msgstr "Trois étoiles"
+
+#: ../class-book-reviews.php:853
+msgid "Four stars"
+msgstr "Quatre étoiles"
+
+#: ../class-book-reviews.php:857
+msgid "Five stars"
+msgstr "Cinq étoiles"
+
+#: ../class-book-reviews.php:891
+msgid "Book Author"
+msgstr "Auteur du Livre"
+
+#: ../class-book-reviews.php:910
+msgid "Star Rating"
+msgstr "Nombre d'étoiles"
+
+#: ../class-book-reviews.php:914
+msgid "Book Cover"
+msgstr "Couverture du livre"
+
+#: ../class-book-reviews.php:924
+msgid "Additional Information"
+msgstr "Information Complémentaire"
+
+#: ../class-book-reviews.php:943
+msgid "ISBN:"
+msgstr "ISBN:"
+
+#: ../class-book-reviews.php:949
+msgid "In stock?"
+msgstr "En stock ?"
+
+#: ../class-book-reviews.php:952
+msgid "Book is in stock"
+msgstr "Le livre est en stock"
+
+#: ../class-book-reviews.php:953
+msgid "Book out of stock"
+msgstr "Livre en rupture de stock"
+
+#: ../class-book-reviews.php:960
+msgid "Upload Award Image"
+msgstr "Télécharger l'image de la Récompense"
+
+#: ../class-book-reviews.php:993
+msgid "Set featured image"
+msgstr "Définir l'image à la une"
+
+#: ../class-book-reviews.php:993
+msgid "Select Book Cover"
+msgstr "Sélectionner la Couverture du Livre"
+
+#: ../class-book-reviews.php:1006
+msgid "Title"
+msgstr "Titre"
+
+#: ../class-book-reviews.php:1032
+msgid "Rating"
+msgstr "Note"
+
+#: ../class-book-reviews.php:1072
+msgid "No authors found"
+msgstr "Aucun auteur"
+
+#: ../class-book-reviews.php:1126
+msgid "No series found"
+msgstr "Aucune série"
+
+#: ../class-book-reviews.php:1153
+msgid "No illustrators found"
+msgstr "Aucun illustrateur"
+
+#: ../class-book-reviews.php:1180
+msgid "No subjects found"
+msgstr "Aucun thème"
+
+#: ../class-book-reviews.php:1207
+msgid "No reading level found"
+msgstr "Aucun niveau de lecture"
+
+#: ../class-book-reviews.php:1234
+msgid "No awards found"
+msgstr "Aucune récompense"
+
+#: ../class-book-reviews.php:1266 ../class-book-reviews.php:1279
+msgid "No rating found"
+msgstr "Aucune note"
+
+#: ../class-book-reviews.php:1494 ../class-book-reviews.php:1595
+#: ../views/public.php:125 ../views/public.php:206
+msgid "Review by %s"
+msgstr "Critiqué par %s"
+
+#: ../class-book-reviews.php:1499 ../class-book-reviews.php:1600
+#: ../views/public.php:130 ../views/public.php:211
+msgid "Reading Level: %s"
+msgstr "Niveau de lecture: %s"
+
+#: ../class-book-reviews.php:1505 ../class-book-reviews.php:1606
+#: ../views/public.php:136 ../views/public.php:217
+msgid "This book is <strong>in stock</strong>"
+msgstr "Ce livre est <strong>en stock</strong>"
+
+#: ../class-book-reviews.php:1509 ../class-book-reviews.php:1610
+#: ../views/public.php:140 ../views/public.php:221
+msgid "This book is <strong>currently checked out</strong>"
+msgstr "Ce livre est <strong>actuellement emprunté</strong>"
+
+#: ../class-book-reviews.php:1516 ../class-book-reviews.php:1617
+msgid "<strong>Author:</strong> %s"
+msgstr "<strong>Auteur:</strong> %s"
+
+#: ../class-book-reviews.php:1519 ../class-book-reviews.php:1620
+#: ../views/public.php:155 ../views/public.php:236
+msgid "<strong>Genre:</strong> %s"
+msgstr "<strong>Genre:</strong> %s"
+
+#: ../class-book-reviews.php:1522 ../class-book-reviews.php:1623
+#: ../views/public.php:158 ../views/public.php:239
+msgid "<strong>Series:</strong> %s | "
+msgstr "<strong>Série:</strong> %s | "
+
+#: ../class-book-reviews.php:1525 ../class-book-reviews.php:1626
+#: ../views/public.php:161 ../views/public.php:242
+msgid "<strong>Subjects:</strong> %s"
+msgstr "<strong>Thèmes:</strong> %s"
+
+#: ../class-book-reviews.php:1528 ../class-book-reviews.php:1629
+#: ../views/public.php:164 ../views/public.php:245
+msgid "<strong>Illustrated by</strong> %s"
+msgstr "<strong>Illustré par</strong> %s"
+
+#: ../inc/func.php:413
+msgid "Enabled"
+msgstr "Activé"
+
+#: ../inc/func.php:417
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: ../inc/widgets.php:19
+msgid ""
+"Displays a list of related books by common taxonomies. This widget only "
+"displays when viewing a single book review or a book review archive."
+msgstr ""
+"Affiche une liste de livres reliés par des taxonomies communes. Ce widget "
+"est actif uniquement lorsque on affiche une critique de livre ou une archive "
+"de critiques de livres. "
+
+#: ../inc/widgets.php:34 ../inc/widgets.php:141
+msgid "Similar Books"
+msgstr "Livres Similaires"
+
+#: ../inc/widgets.php:89
+msgid "No similar books were found."
+msgstr "Aucun livres similaires trouvés"
+
+#: ../inc/widgets.php:145 ../inc/widgets.php:245
+msgid "No"
+msgstr "Non"
+
+#: ../inc/widgets.php:146 ../inc/widgets.php:246
+msgid "Yes"
+msgstr "Oui"
+
+#: ../inc/widgets.php:153 ../inc/widgets.php:253
+msgid "Title:"
+msgstr "Titre:"
+
+#: ../inc/widgets.php:155 ../inc/widgets.php:255
+msgid "The title that displays above the widget."
+msgstr "Le titre qui s'affiche au-dessus du widget."
+
+#: ../inc/widgets.php:158 ../inc/widgets.php:258
+msgid "Count:"
+msgstr "Nombre:"
+
+#: ../inc/widgets.php:160 ../inc/widgets.php:260
+msgid "How many reviews to display."
+msgstr "Nombre de critiques à afficher."
+
+#: ../inc/widgets.php:163 ../inc/widgets.php:263
+msgid "Display Images:"
+msgstr "Afficher images:"
+
+#: ../inc/widgets.php:165 ../inc/widgets.php:265
+msgid "Display thumbnail images next to the titles?"
+msgstr "Afficher miniature à côté du titre ?"
+
+#: ../inc/widgets.php:187
+msgid "Displays a list of recent book reviews."
+msgstr "Affiche une liste des critiques de livres récentes."
+
+#: ../inc/widgets.php:191 ../inc/widgets.php:198 ../inc/widgets.php:241
+msgid "Recent Book Reviews"
+msgstr "Critiques de livres récentes"
+
+#: ../inc/widgets.php:235
+msgid "No books were found."
+msgstr "Aucun livres trouvés."
+
+#: ../views/admin.php:23
+msgid "Book Review options saved"
+msgstr "Options de la Critique de Livre sauvegardées"
+
+#: ../views/admin.php:34
+msgid "Save Options"
+msgstr ""
+
+#: ../views/public.php:150 ../views/public.php:231
+msgid "Author:"
+msgstr ""
+
+#: ../views/setup-options.php:34
+msgid ""
+"Enable this if the person adding the book review is not the original author "
+"of the review."
+msgstr ""
+
+#: ../views/setup-options.php:62
+msgid "Enable this to display the reading level for the book."
+msgstr ""
+
+#: ../views/setup-options.php:90
+msgid ""
+"Enable this to tag the book with different subjects (unique from genres)."
+msgstr ""
+
+#: ../views/setup-options.php:118
+msgid "Enable this to add illustrators to book reviews."
+msgstr ""
+
+#: ../views/setup-options.php:146
+msgid "Enable this to add awards the book has received."
+msgstr ""
+
+#: ../views/setup-options.php:174
+msgid "Enable this to group books by series."
+msgstr ""
+
+#: ../views/setup-options.php:191
+msgid "Ratings"
+msgstr ""
+
+#: ../views/setup-options.php:202
+msgid "Enable this for star ratings."
+msgstr ""
+
+#: ../views/setup-options.php:219
+msgid "Stock"
+msgstr ""
+
+#: ../views/setup-options.php:230
+msgid ""
+"Enable this to display \"In Stock\"/\"Out of Stock\" information with the "
+"book review."
+msgstr ""
+
+#: ../views/setup-options.php:247
+msgid "Display author with title"
+msgstr ""
+
+#: ../views/setup-options.php:258
+msgid ""
+"This disables the \"by {Author Name}\" link next to the book title. Disable "
+"this if getting HTML/formatting issues in your theme."
+msgstr ""
+
+#: ../views/setup-options.php:275
+msgid "Comments on book reviews"
+msgstr ""
+
+#: ../views/setup-options.php:286
+msgid "If enabled, allows visitors to comment on book reviews."
+msgstr ""
+
+#: ../class-book-reviews.php:105
+msgid "Librarian"
+msgstr ""
+
+#: ../class-book-reviews.php:128
+msgid "Book Reviewer"
+msgstr ""
+
+#: ../class-book-reviews.php:317
+msgid "Book Reviews Options"
+msgstr ""
+
+#: ../class-book-reviews.php:318
+msgid "Options"
+msgstr ""
+
+#: ../class-book-reviews.php:369 ../class-book-reviews.php:379
+msgid "Book Reviews"
+msgstr ""
+
+#: ../class-book-reviews.php:370
+msgid "Book Review"
+msgstr ""
+
+#: ../class-book-reviews.php:371
+msgid "Add New"
+msgstr ""
+
+#: ../class-book-reviews.php:372
+msgid "Add New Book Review"
+msgstr ""
+
+#: ../class-book-reviews.php:373
+msgid "Edit Review"
+msgstr ""
+
+#: ../class-book-reviews.php:374
+msgid "New Book Review"
+msgstr ""
+
+#: ../class-book-reviews.php:375
+msgid "View Book Review"
+msgstr ""
+
+#: ../class-book-reviews.php:376
+msgid "Search Book Reviews"
+msgstr ""
+
+#: ../class-book-reviews.php:377
+msgid "No book reviews found"
+msgstr ""
+
+#: ../class-book-reviews.php:378
+msgid "No book reviews found in Trash"
+msgstr ""
+
+#: ../class-book-reviews.php:411 ../class-book-reviews.php:413
+#: ../class-book-reviews.php:428
+msgid "Genres"
+msgstr ""
+
+#: ../class-book-reviews.php:414 ../class-book-reviews.php:1008
+msgid "Genre"
+msgstr ""
+
+#: ../class-book-reviews.php:415
+msgid "Search Genres"
+msgstr ""
+
+#: ../class-book-reviews.php:416
+msgid "Popular Genres"
+msgstr ""
+
+#: ../class-book-reviews.php:417
+msgid "All Genres"
+msgstr ""
+
+#: ../class-book-reviews.php:420
+msgid "Edit Genre"
+msgstr ""
+
+#: ../class-book-reviews.php:421
+msgid "Update Genre"
+msgstr ""
+
+#: ../class-book-reviews.php:422
+msgid "Add New Genre"
+msgstr ""
+
+#: ../class-book-reviews.php:423
+msgid "New Genre Name"
+msgstr ""
+
+#: ../class-book-reviews.php:424
+msgid "Separate genres with commas"
+msgstr ""
+
+#: ../class-book-reviews.php:425
+msgid "Add or remove genres"
+msgstr ""
+
+#: ../class-book-reviews.php:426
+msgid "Choose from the most used genres"
+msgstr ""
+
+#: ../class-book-reviews.php:427 ../class-book-reviews.php:1099
+msgid "No genres found"
+msgstr ""
+
+#: ../class-book-reviews.php:460 ../class-book-reviews.php:462
+#: ../class-book-reviews.php:463
+msgid "Review Author"
+msgstr ""
+
+#: ../class-book-reviews.php:464
+msgid "Search Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:465
+msgid "Popular Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:466
+msgid "All Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:469
+msgid "Edit Review Author"
+msgstr ""
+
+#: ../class-book-reviews.php:470
+msgid "Update Review Author"
+msgstr ""
+
+#: ../class-book-reviews.php:471
+msgid "Add New Review Author"
+msgstr ""
+
+#: ../class-book-reviews.php:472
+msgid "New Review Author Name"
+msgstr ""
+
+#: ../class-book-reviews.php:473
+msgid "Separate Review Authors with commas"
+msgstr ""
+
+#: ../class-book-reviews.php:474
+msgid "Add or remove Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:475
+msgid "Choose from the most used Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:476 ../views/setup-options.php:23
+msgid "Review Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:508 ../class-book-reviews.php:510
+#: ../class-book-reviews.php:524
+msgid "Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:511 ../class-book-reviews.php:1007
+msgid "Author"
+msgstr ""
+
+#: ../class-book-reviews.php:512
+msgid "Search Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:513
+msgid "Popular Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:514
+msgid "All Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:517
+msgid "Edit Author"
+msgstr ""
+
+#: ../class-book-reviews.php:518
+msgid "Update Author"
+msgstr ""
+
+#: ../class-book-reviews.php:519
+msgid "Add New Author"
+msgstr ""
+
+#: ../class-book-reviews.php:520
+msgid "New Author Name"
+msgstr ""
+
+#: ../class-book-reviews.php:521
+msgid "Separate Book Authors with commas"
+msgstr ""
+
+#: ../class-book-reviews.php:522
+msgid "Add or remove Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:523
+msgid "Choose from the most used Book Authors"
+msgstr ""
+
+#: ../class-book-reviews.php:555 ../class-book-reviews.php:557
+#: ../class-book-reviews.php:558 ../class-book-reviews.php:905
+#: ../class-book-reviews.php:1024 ../views/setup-options.php:51
+msgid "Reading Level"
+msgstr ""
+
+#: ../class-book-reviews.php:559
+msgid "Search Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:560
+msgid "Popular Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:561
+msgid "All Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:564
+msgid "Edit Reading Level"
+msgstr ""
+
+#: ../class-book-reviews.php:565
+msgid "Update Reading Level"
+msgstr ""
+
+#: ../class-book-reviews.php:566
+msgid "Add New Reading Level"
+msgstr ""
+
+#: ../class-book-reviews.php:567
+msgid "New Reading Level Name"
+msgstr ""
+
+#: ../class-book-reviews.php:568
+msgid "Separate Reading Levels with commas"
+msgstr ""
+
+#: ../class-book-reviews.php:569
+msgid "Add or remove Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:570
+msgid "Choose from the most used Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:571
+msgid "Reading Levels"
+msgstr ""
+
+#: ../class-book-reviews.php:602 ../class-book-reviews.php:604
+#: ../class-book-reviews.php:618 ../class-book-reviews.php:1020
+msgid "Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:605 ../views/setup-options.php:79
+msgid "Subject"
+msgstr ""
+
+#: ../class-book-reviews.php:606
+msgid "Search Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:607
+msgid "Popular Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:608
+msgid "All Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:611
+msgid "Edit Subject"
+msgstr ""
+
+#: ../class-book-reviews.php:612
+msgid "Update Subject"
+msgstr ""
+
+#: ../class-book-reviews.php:613
+msgid "Add New Subject"
+msgstr ""
+
+#: ../class-book-reviews.php:614
+msgid "New Subject Name"
+msgstr ""
+
+#: ../class-book-reviews.php:615
+msgid "Separate Subjects with commas"
+msgstr ""
+
+#: ../class-book-reviews.php:616
+msgid "Add or remove Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:617
+msgid "Choose from the most used Subjects"
+msgstr ""
+
+#: ../class-book-reviews.php:649 ../class-book-reviews.php:651
+#: ../class-book-reviews.php:665
+msgid "Illustrators"
+msgstr ""
+
+#: ../class-book-reviews.php:652 ../class-book-reviews.php:895
+#: ../class-book-reviews.php:1016 ../views/setup-options.php:107
+msgid "Illustrator"
+msgstr ""
+
+#: ../class-book-reviews.php:653
+msgid "Search Illustrators"
+msgstr ""
+
+#: ../class-book-reviews.php:654
+msgid "Popular Illustrators"
+msgstr ""
+
+#: ../class-book-reviews.php:655
+msgid "All Illustrators"
+msgstr ""
+
+#: ../class-book-reviews.php:658
+msgid "Edit Illustrator"
+msgstr ""
+
+#: ../class-book-reviews.php:659
+msgid "Update Illustrator"
+msgstr ""
+
+#: ../class-book-reviews.php:660
+msgid "Add New Illustrator"
+msgstr ""
+
+#: ../class-book-reviews.php:661
+msgid "New Illustrator Name"
+msgstr ""
+
+#: ../class-book-reviews.php:662
+msgid "Separate Illustrators with commas"
+msgstr ""

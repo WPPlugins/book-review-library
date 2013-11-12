@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.0.1
 Tested up to: 3.7.1
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -31,6 +31,10 @@ This plugin uses the [Genericons icon font](http://genericons.com) in both the d
 = Translators! =
 
 Translators can collectively help work on translating this plugin at http://translations.museumthemes.com/projects/book-review-library. If you would like to help the translation process, [let me know](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/) and I'll get you added as a translator.
+
+*Italian translation* by [tristano-ajmone](http://wordpress.org/support/profile/tristano-ajmone)
+*Hungarian translation* by Ignácz József
+*French translation* by claire idrac
 
 = About this plugin =
 
@@ -84,6 +88,12 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.4.4 =
+* fixed the i18n on "Review Authors"
+* added full Italian language file (thanks [tristano-ajmone](http://wordpress.org/support/profile/tristano-ajmone)!)
+* added initial Hungarian language file (thanks Ignácz József!)
+* added partial French language file (thanks claire idrac!)
 
 = 1.4.3 =
 * fixed taxonomy archive page permalink issue
