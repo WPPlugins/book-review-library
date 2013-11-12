@@ -76,3 +76,6 @@
 
 		// do i18n stuff
 		add_action( 'plugins_loaded', array( $this, 'setup_i18n' ) );
+
+		// flush the rewrite rules
+		add_action( 'init', array( $this, 'flush_rewrites' ) );

@@ -24,7 +24,7 @@ class Book_Reviews {
 	 *
 	 * @var     string
 	 */
-	protected $version = '1.2.1';
+	protected $version = '1.4.3';
 
 	/**
 	 * Unique identifier for your plugin.
@@ -333,6 +333,15 @@ class Book_Reviews {
 	}
 
 	/**
+	 * Flush rewrite rules
+	 *
+	 * @since 1.4.3
+	 */
+	public function flush_rewrites() {
+		flush_rewrite_rules();
+	}
+
+	/**
 	 * Register the book review post type
 	 *
 	 * @since 	1.0.0
@@ -357,17 +366,17 @@ class Book_Reviews {
 			'read_post' => 'read_book-review'
 		);
 		$labels = array(
-   			'name' => _x( 'Book Reviews', 'book-review-library' ),
-   			'singular_name' => _x( 'Book Review', 'book-review-library' ),
-   			'add_new' => _x( 'Add New', 'book-review-library' ),
-   			'add_new_item' => _x( 'Add New Book Review', 'book-review-library' ),
-   			'edit_item' => _x( 'Edit Review', 'book-review-library' ),
-   			'new_item' => _x( 'New Book Review', 'book-review-library' ),
-   			'view_item' => _x( 'View Book Review', 'book-review-library' ),
-   			'search_items' => _x( 'Search Book Reviews', 'book-review-library' ),
-   			'not_found' => _x( 'No book reviews found', 'book-review-library' ),
-   			'not_found_in_trash' => _x( 'No book reviews found in Trash', 'book-review-library' ),
-   			'menu_name' => _x( 'Book Reviews', 'book-review-library' ),);
+   			'name' => __( 'Book Reviews', 'book-review-library' ),
+   			'singular_name' => __( 'Book Review', 'book-review-library' ),
+   			'add_new' => __( 'Add New', 'book-review-library' ),
+   			'add_new_item' => __( 'Add New Book Review', 'book-review-library' ),
+   			'edit_item' => __( 'Edit Review', 'book-review-library' ),
+   			'new_item' => __( 'New Book Review', 'book-review-library' ),
+   			'view_item' => __( 'View Book Review', 'book-review-library' ),
+   			'search_items' => __( 'Search Book Reviews', 'book-review-library' ),
+   			'not_found' => __( 'No book reviews found', 'book-review-library' ),
+   			'not_found_in_trash' => __( 'No book reviews found in Trash', 'book-review-library' ),
+   			'menu_name' => __( 'Book Reviews', 'book-review-library' ),);
 		$args = array('labels' => $labels,
 			'hierarchical' => false,
 			'description' => 'Book Review',
@@ -389,8 +398,7 @@ class Book_Reviews {
 			'map_meta_cap' => true
 		);
 		register_post_type( 'book-review', $args );
-		// flush the rewrite rules after the post type is registered
-		flush_rewrite_rules();
+
 	}
 
 	/**
@@ -402,8 +410,8 @@ class Book_Reviews {
 		register_taxonomy('genre', array('book-review'), array(
 			'label' => __('Genres', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Genres', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Genre', 'taxonomy Review Author', 'book-review-library' ),
+				'name' => __( 'Genres', 'book-review-library' ),
+				'singular_name' => __( 'Genre', 'book-review-library' ),
 				'search_items' =>  __( 'Search Genres', 'book-review-library' ),
 				'popular_items' => __( 'Popular Genres', 'book-review-library' ),
 				'all_items' => __( 'All Genres', 'book-review-library' ),
@@ -451,8 +459,8 @@ class Book_Reviews {
 		register_taxonomy('review-author', array('book-review'), array(
 			'label' => __('Review Author', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Review Author', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Review Author', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Review Author', 'book-review-library' ),
+				'singular_name' => __( 'Review Author', 'book-review-library' ),
 				'search_items' =>  __( 'Search Review Authors', 'book-review-library' ),
 				'popular_items' => __( 'Popular Review Authors', 'book-review-library' ),
 				'all_items' => __( 'All Review Authors', 'book-review-library' ),
@@ -499,8 +507,8 @@ class Book_Reviews {
 		register_taxonomy('book-author', array('book-review'), array(
 			'label' => __('Book Authors', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Book Authors', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Author', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Book Authors', 'book-review-library' ),
+				'singular_name' => __( 'Author', 'book-review-library' ),
 				'search_items' =>  __( 'Search Book Authors', 'book-review-library' ),
 				'popular_items' => __( 'Popular Book Authors', 'book-review-library' ),
 				'all_items' => __( 'All Book Authors', 'book-review-library' ),
@@ -546,8 +554,8 @@ class Book_Reviews {
 		register_taxonomy('reading-level', array('book-review'), array(
 			'label' => __('Reading Level', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Reading Level', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Reading Level', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Reading Level', 'book-review-library' ),
+				'singular_name' => __( 'Reading Level', 'book-review-library' ),
 				'search_items' =>  __( 'Search Reading Levels', 'book-review-library' ),
 				'popular_items' => __( 'Popular Reading Levels', 'book-review-library' ),
 				'all_items' => __( 'All Reading Levels', 'book-review-library' ),
@@ -593,8 +601,8 @@ class Book_Reviews {
 		register_taxonomy('subject', array('book-review'), array(
 			'label' => __('Subjects', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Subjects', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Subject', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Subjects', 'book-review-library' ),
+				'singular_name' => __( 'Subject', 'book-review-library' ),
 				'search_items' =>  __( 'Search Subjects', 'book-review-library' ),
 				'popular_items' => __( 'Popular Subjects', 'book-review-library' ),
 				'all_items' => __( 'All Subjects', 'book-review-library' ),
@@ -640,8 +648,8 @@ class Book_Reviews {
 		register_taxonomy('illustrator', array('book-review'), array(
 			'label' => __('Illustrators', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Illustrators', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Illustrator', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Illustrators', 'book-review-library' ),
+				'singular_name' => __( 'Illustrator', 'book-review-library' ),
 				'search_items' =>  __( 'Search Illustrators', 'book-review-library' ),
 				'popular_items' => __( 'Popular Illustrators', 'book-review-library' ),
 				'all_items' => __( 'All Illustrators', 'book-review-library' ),
@@ -687,8 +695,8 @@ class Book_Reviews {
 		register_taxonomy('awards', array('book-review'), array(
 			'label' => __('Awards', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Awards', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Award', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Awards', 'book-review-library' ),
+				'singular_name' => __( 'Award', 'book-review-library' ),
 				'search_items' =>  __( 'Search Awards', 'book-review-library' ),
 				'popular_items' => __( 'Popular Awards', 'book-review-library' ),
 				'all_items' => __( 'All Awards', 'book-review-library' ),
@@ -734,8 +742,8 @@ class Book_Reviews {
 		register_taxonomy('series', array('book-review'), array(
 			'label' => __('Series', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Series', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Series', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Series', 'book-review-library' ),
+				'singular_name' => __( 'Series', 'book-review-library' ),
 				'search_items' =>  __( 'Search Series', 'book-review-library' ),
 				'popular_items' => __( 'Popular Series', 'book-review-library' ),
 				'all_items' => __( 'All Series', 'book-review-library' ),
@@ -781,8 +789,8 @@ class Book_Reviews {
 		register_taxonomy('rating', array('book-review'), array(
 			'label' => __('Star Ratings', 'book-review-library'),
 			'labels' => array(
-				'name' => _x( 'Star Ratings', 'taxonomy general name', 'book-review-library' ),
-				'singular_name' => _x( 'Star', 'taxonomy singular name', 'book-review-library' ),
+				'name' => __( 'Star Ratings', 'book-review-library' ),
+				'singular_name' => __( 'Star', 'book-review-library' ),
 				'search_items' =>  __( 'Search Ratings', 'book-review-library' ),
 				'popular_items' => __( 'Popular Ratings', 'book-review-library' ),
 				'all_items' => __( 'Stars', 'book-review-library' ),

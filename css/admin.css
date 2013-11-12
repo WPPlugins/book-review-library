@@ -1,3 +1,8 @@
+#rating-tabs .hide-if-no-js,
+#rating-adder {
+	display: none;
+}
+
 #book-authordiv,
 #illustratordiv,
 #ratingdiv,
