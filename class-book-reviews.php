@@ -302,8 +302,11 @@ class Book_Reviews {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
-		wp_enqueue_style( $this->plugin_slug . '-genericons', plugins_url( 'genericons/genericons.css', __FILE__ ), array(), $this->version );
-		wp_enqueue_style( $this->plugin_slug . '-public', plugins_url( 'css/public.css', __FILE__ ), array(), $this->version );
+		global $post;
+		if ( !is_admin() && ( 'book-review' == get_post_type() || has_shortcode( $post->post_content, 'book-reviews' ) ) ) {
+			wp_enqueue_style( $this->plugin_slug . '-genericons', plugins_url( 'genericons/genericons.css', __FILE__ ), array(), $this->version );
+			wp_enqueue_style( $this->plugin_slug . '-public', plugins_url( 'css/public.css', __FILE__ ), array(), $this->version );
+		}
 	}
 
 	/**
@@ -1390,11 +1393,13 @@ class Book_Reviews {
 			'count' => '',
 			'covers' => true,
 			'order_by' => 'date_added', // author, title, date added (default)
-			'format' => 'none' // 0 = none, 1 = excerpt, 2 = full
+			'format' => 'none', // 0 = none, 1 = excerpt, 2 = full
+			'author' => '' // any author
 		), $atts ));
 
 		$covers = null;
 		$book_author = null;
+		$author = null;
 
 		if ( isset($atts['count']) ) {
 			$count = $atts['count'];
@@ -1428,6 +1433,9 @@ class Book_Reviews {
 					$order = 'DESC';
 					break;
 			}
+		} else {
+			$orderby = 'date';
+			$order = 'DESC';
 		}
 		if ( isset( $atts['format'] ) ) {
 			$format = 0;
@@ -1438,14 +1446,27 @@ class Book_Reviews {
 				$format = 2;
 			}
 		}
+		if ( isset( $atts['author'] ) ) {
+			$author = sanitize_title( $atts['author'] ); // sanitize the title in case someone didn't remember to do that
+		}
 
 		if ( !$book_author ) { // if there's no author, do things normally
-			$args = array(
-				'post_type' => 'book-review',
-				'posts_per_page' => $count,
-				'orderby' => $orderby,
-				'order' => $order
-			);
+			if ( !$author ) {
+				$args = array(
+					'post_type' => 'book-review',
+					'posts_per_page' => $count,
+					'orderby' => $orderby,
+					'order' => $order
+				);
+			} elseif ( !$book_author && $author ) {
+				$args = array(
+					'post_type' => 'book-review',
+					'posts_per_page' => $count,
+					'orderby' => $orderby,
+					'order' => $order,
+					'book-author' => $author
+				);
+			}
 
 			$query = new WP_Query( $args );
 			ob_start();
@@ -1453,7 +1474,7 @@ class Book_Reviews {
 			<div class="book-review-wrapper" id="book-review-<?php echo get_the_ID(); ?>">
 				<?php if ( has_term('','book-author') && ( isset($options['title-filter']) && $options['title-filter'] ) ) {
 					/* translators: 1: title, 2: author */
-					echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>' . get_book_author() . '</h4>');
+					echo sprintf( __('%1$s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>' );
 				} else {
 					echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
 				} ?>
@@ -1554,7 +1575,7 @@ class Book_Reviews {
 					if ( $query->have_posts() ) : while ( $query->have_posts() ) : $query->the_post(); ?>
 					<div class="book-review" id="book-review-<?php echo get_the_ID(); ?>">
 						<?php if ( has_term('','book-author') && ( isset($options['title-filter']) && $options['title-filter'] ) ) {
-							echo sprintf( __('%1$s by %2$s', 'book-review-library'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>', '<h4>' . get_book_author() . '</h4>' );
+							echo sprintf( __('%1$s'), '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>' );
 						} else {
 							echo '<h3><a href="' . get_permalink() . '">' . get_the_title() . '</a></h3>';
 						} ?>

@@ -2,9 +2,9 @@
 Contributors: jazzs3quence
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AWM2TG
 Tags: book, book review, library, librarian, reading level, custom post type
-Requires at least: 3.0.1
+Requires at least: 3.6
 Tested up to: 3.7.1
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -32,13 +32,55 @@ This plugin uses the [Genericons icon font](http://genericons.com) in both the d
 
 Translators can collectively help work on translating this plugin at http://translations.museumthemes.com/projects/book-review-library. If you would like to help the translation process, [let me know](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/) and I'll get you added as a translator.
 
-*Italian translation* by [tristano-ajmone](http://wordpress.org/support/profile/tristano-ajmone)
-*Hungarian translation* by Ignácz József
-*French translation* by claire idrac
+* *Italian translation* by [tristano-ajmone](http://wordpress.org/support/profile/tristano-ajmone)
+* *Hungarian translation* by Ignácz József
+* *French translation* by claire idrac
 
 = About this plugin =
 
 I sat down last year with a librarian and a volunteer at the [Open Classroom charter school library](http://ocslc.org/library/) and asked them what they wanted from the website. The result is this plugin. It was built with a real use-case in mind based on specific feedback I received about things they wanted to share with the school and wider community. If you have questions or suggestions, feel free to [let me know](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/).
+
+== Shortcodes & Shortcode Parameters ==
+
+Book Review Library currently supports one shortcode. This page will list the shortcode variations and parameters supported and describe what each available option and parameter does.
+
+= Book Reviews =
+
+`[book-reviews]`
+
+Displays a list of books. If used with no additional parameters, this will display *all* books, ordered by date added, with no covers and no review or excerpt displayed.
+
+= Count =
+
+`[book-reviews count=5]`
+
+Defines how many books to display on a page. Takes any interger. Omit to display all posts. The above shortcode would display the 5 most recent book reviews. Can be used in conjunction with any of the other parameters.
+
+= Covers =
+
+`[book-reviews covers=true]`
+
+Displays the book cover if it's been added to the review and *if the theme supports it*. Only accepted argument is `true`. Requires the theme to support post thumbnails. The above shortcode would display all books with book covers.
+
+= Order By =
+
+`[book-reviews order_by=title]`
+
+Changes the order in which the books are displayed. By default, lists by date added. Accepted arguments are `date_added`, `author` -- lists by author's *first* name (unless authors have been added last name first, e.g. "Reynolds Chris"), `title` -- lists by book title. The above shortcode would display all books alphabetically by title.
+
+= Format =
+
+`[book-reviews format=excerpt]`
+
+Determines whether to display the full review or an excerpt. Default is no review text displayed. Accepted arguments are `full` -- displays full book review, `excerpt` -- displays an excerpt of the review or `none`. The above shortcode would display all book reviews with an excerpt of each review.
+
+= Author =
+
+`[book-reviews author=j-k-rowling]`
+
+Filters all book reviews by single author. Any **slug** of an existing book author is accepted. The above shortcode would display all books by J.K. Rowling. Alternately, when wrapped in quotes, you can use the full name of any existing book author. The following would also work to display all books by J.K. Rowling:
+
+`[book-reviews author="J.K. Rowling"]`
 
 == Installation ==
 
@@ -88,6 +130,15 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.4.5 =
+* fixed issue where the author was displaying twice when using the shortcode
+* prevented css and iconfont from loading on non-book review pages (thanks [Mte90](http://wordpress.org/support/topic/include-css-only-on-the-page-of-the-plugin))
+* updated documentation
+* added full Hungarian translation
+* added full French translation
+* fixed an undefined notice if order_by is not defined
+* added new `author` shortcode parameter
 
 = 1.4.4 =
 * fixed the i18n on "Review Authors"
