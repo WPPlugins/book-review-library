@@ -113,6 +113,7 @@ class Book_Reviews {
 			'upload_files' => true,
 			'unfiltered_html' => true,
 			'unfiltered_upload' => true,
+			'manage_options' => true, // temporary fix for permissions to save book review options
 			'manage_book_review_options' => true,
 			// Book Review-speicifc caps
 			'publish_book-reviews' => true,
@@ -205,6 +206,7 @@ class Book_Reviews {
 			$role->remove_cap( 'edit_others_book-reviews' );
 			$role->remove_cap( 'edit_minute' );
 			$role->remove_cap( 'manage_book_review_options' );
+			$role->remove_cap( 'manage_options' );
 			remove_role( 'librarian' );
 		}
 
@@ -264,6 +266,21 @@ class Book_Reviews {
 		wp_delete_term( '3', 'rating' );
 		wp_delete_term( '4', 'rating' );
 		wp_delete_term( '5', 'rating' );
+	}
+
+	/**
+	 * Remove the settings menu for librarians
+	 *
+	 * @since 1.4.6
+	 *
+	 * @todo Remove this when manage_book_review_options cap is working
+	 */
+	public function remove_menu_for_librarians() {
+		$user = wp_get_current_user();
+
+		if ( 'librarian' == $user->roles[0] ) { // if the current user is a librarian
+			remove_menu_page( 'options-general.php' );
+		}
 	}
 
 	/**
@@ -1394,12 +1411,14 @@ class Book_Reviews {
 			'covers' => true,
 			'order_by' => 'date_added', // author, title, date added (default)
 			'format' => 'none', // 0 = none, 1 = excerpt, 2 = full
-			'author' => '' // any author
+			'author' => '', // any author
+			'genre' => '' // any genre
 		), $atts ));
 
 		$covers = null;
-		$book_author = null;
+		$orderby_author = null;
 		$author = null;
+		$genre = null;
 
 		if ( isset($atts['count']) ) {
 			$count = $atts['count'];
@@ -1420,7 +1439,7 @@ class Book_Reviews {
 					break;
 				case 'author' :
 					$terms = get_terms( 'book-author' );
-					$book_author = true;
+					$orderby_author = true;
 					$orderby = 'title';
 					$order = 'ASC';
 					break;
@@ -1450,20 +1469,41 @@ class Book_Reviews {
 			$author = sanitize_title( $atts['author'] ); // sanitize the title in case someone didn't remember to do that
 		}
 
-		if ( !$book_author ) { // if there's no author, do things normally
-			if ( !$author ) {
+		if ( isset( $atts['genre'] ) ) {
+			$genre = sanitize_title( $atts['genre'] ); // sanitize the genre in case someone didn't remember to do that
+		}
+
+		if ( !$orderby_author ) { // if we're not ordering by author, do things normally
+			if ( !$author && !$genre ) { // we are not listing books of a specific author or a specific genre
 				$args = array(
 					'post_type' => 'book-review',
 					'posts_per_page' => $count,
 					'orderby' => $orderby,
 					'order' => $order
 				);
-			} elseif ( !$book_author && $author ) {
+			} elseif ( $author && !$genre ) { // we're listing all the books by a specific author, but no specific genre
+				$args = array(
+					'post_type' => 'book-review',
+					'posts_per_page' => $count,
+					'orderby' => 'title',
+					'order' => 'ASC',
+					'book-author' => $author
+				);
+			} elseif ( $genre && !$author ) { // we're listing all the books of a specific genre, but not a specific author
 				$args = array(
 					'post_type' => 'book-review',
 					'posts_per_page' => $count,
 					'orderby' => $orderby,
 					'order' => $order,
+					'genre' => $genre
+				);
+			} elseif ( $genre && $author ) { // we're listing all the books by a particular author in a specific genre
+				$args = array(
+					'post_type' => 'book-review',
+					'posts_per_page' => $count,
+					'orderby' => $orderby,
+					'order' => $order,
+					'genre' => $genre,
 					'book-author' => $author
 				);
 			}

@@ -79,3 +79,6 @@
 
 		// flush the rewrite rules
 		add_action( 'init', array( $this, 'flush_rewrites' ) );
+
+		// remove the settings menu for librarians
+		add_action ( 'admin_menu', array( $this, 'remove_menu_for_librarians' ) );

@@ -3,8 +3,8 @@ Contributors: jazzs3quence
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AWM2TG
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.6
-Tested up to: 3.7.1
-Stable tag: 1.4.5
+Tested up to: 3.8
+Stable tag: 1.4.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,14 @@ Filters all book reviews by single author. Any **slug** of an existing book auth
 
 `[book-reviews author="J.K. Rowling"]`
 
+= Genre =
+
+`[book-reviews genre=sci-fi]`
+
+Filters all book reviews by genre. Any existing genre slug is accepted. The above shortcode would display all books in the Sci-Fi genre. When wrapped in quotes, you can use the full name of any existing genre **if the name matches the slug**. The following would display all the books in the "Science Fiction" genre if that genre had a slug of `science-fiction`:
+
+`[book-reviews genre="Science Fiction"]`
+
 == Installation ==
 
 1. Upload `book-review-library.zip` to the `/wp-content/plugins/` directory or use the built-in plugin installer on the WordPress Plugin Dashboard page.
@@ -130,6 +138,12 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 7. Book Reviews admin page
 
 == Changelog ==
+
+= 1.4.6 =
+* changed behavior of book list by author to always display books by title rather than forcing an order_by parameter to define order of the books
+* added new `genre` shortcode parameter
+* fixed menu icon for WordPress 3.8
+* fixed issue preventing librarians from saving book review options (note: current solution is a workaround)
 
 = 1.4.5 =
 * fixed issue where the author was displaying twice when using the shortcode
