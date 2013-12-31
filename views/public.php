@@ -27,8 +27,20 @@ function book_review_archive_check() {;
 		$defaults = book_reviews_option_defaults();
 		$options = get_option( 'book_reviews_settings', $defaults );
 		// archive template for book reviews not found, so do this...
-		if ( isset($options['title-filter']) && $options['title-filter'] ) { // check if we're filtering the title
-			add_filter( 'the_title', 'filter_book_review_title', 20 );
+		if ( isset($options['title-filter']) ) {
+			switch ( $options['title-filter'] ) {
+				case 'title' :
+					add_filter( 'the_title', 'filter_book_review_title', 20 );
+					break;
+
+				case 'newline' :
+					add_filter( 'the_title', 'filter_book_review_title_newline', 20 );
+					break;
+
+				case 'disabled' :
+					break;
+			}
+
 		}
 
 			add_filter( 'the_content', 'filter_book_review_single', 20 );
@@ -49,8 +61,21 @@ function book_review_single_check() {;
 		$defaults = book_reviews_option_defaults();
 		$options = get_option( 'book_reviews_settings', $defaults );
 		// single template for book reviews not found, so do this...
-		if ( $options['title-filter'] ) // check if we're filtering the title
-			add_filter( 'the_title', 'filter_book_review_title', 20 );
+		if ( isset($options['title-filter']) ) {
+			switch ( $options['title-filter'] ) {
+				case 'title' :
+					add_filter( 'the_title', 'filter_book_review_title', 20 );
+					break;
+
+				case 'newline' :
+					add_filter( 'the_title', 'filter_book_review_title_newline', 20 );
+					break;
+
+				case 'disabled' :
+					break;
+			}
+
+		}
 
 			add_filter( 'the_content', 'filter_book_review_single', 20 );
 	}
@@ -70,8 +95,21 @@ function book_review_taxonomy_check() {;
 		$defaults = book_reviews_option_defaults();
 		$options = get_option( 'book_reviews_settings', $defaults );
 		// this actually makes it work better for tax archives if a taxonomy.php *doesn't* exist than if it does...maybe...
-		if ( $options['title-filter'] ) // check if we're filtering the title
-			add_filter( 'the_title', 'filter_book_review_title', 20 );
+		if ( isset($options['title-filter']) ) {
+			switch ( $options['title-filter'] ) {
+				case 'title' :
+					add_filter( 'the_title', 'filter_book_review_title', 20 );
+					break;
+
+				case 'newline' :
+					add_filter( 'the_title', 'filter_book_review_title_newline', 20 );
+					break;
+
+				case 'disabled' :
+					break;
+			}
+
+		}
 
 			add_filter( 'the_content', 'filter_book_review_single', 20 );
 		add_filter( 'get_the_excerpt', 'filter_book_review_excerpt', 20 );
@@ -262,8 +300,25 @@ function filter_book_review_excerpt( $content ) {
 function filter_book_review_title( $title ) {
 	global $post;
 
-	if ( has_term('','book-author') && 'book-review' == get_post_type() && in_the_loop() ) {
+	if ( has_term('','book-author') && 'book-review' == get_post_type() && in_the_loop() && $title == $post->post_title ) {
 		$new_title = sprintf( __( '%1$s by %2$s', 'book-review-library' ), $title . '</a>', get_book_author() );
+		return $new_title;
+	} else {
+		return $title;
+	}
+}
+
+/**
+ * Book review newline title filter
+ * filters the_title and adds the book author on a new line
+ *
+ * @since 	1.4.7
+ */
+function filter_book_review_title_newline( $title ) {
+	global $post;
+
+	if ( has_term('','book-author') && 'book-review' == get_post_type() && in_the_loop() && $title == $post->post_title ) {
+		$new_title = sprintf( __( '%1$s by %2$s', 'book-review-library' ), $title . '</a><br /><div class="book-author">', get_book_author() . '</div>' );
 		return $new_title;
 	} else {
 		return $title;

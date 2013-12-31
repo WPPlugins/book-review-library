@@ -320,7 +320,7 @@ class Book_Reviews {
 	 */
 	public function enqueue_styles() {
 		global $post;
-		if ( !is_admin() && ( 'book-review' == get_post_type() || has_shortcode( $post->post_content, 'book-reviews' ) ) ) {
+		if ( !is_admin() && ( 'book-review' == get_post_type() || ( is_page() && has_shortcode( $post->post_content, 'book-reviews' ) ) ) ) {
 			wp_enqueue_style( $this->plugin_slug . '-genericons', plugins_url( 'genericons/genericons.css', __FILE__ ), array(), $this->version );
 			wp_enqueue_style( $this->plugin_slug . '-public', plugins_url( 'css/public.css', __FILE__ ), array(), $this->version );
 		}

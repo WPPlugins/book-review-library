@@ -404,7 +404,7 @@ if ( !function_exists('the_select_box') ) {
  *
  * @since 	1.0.0
  *
- * @return 	$result 	the array of possible valuse
+ * @return 	$result 	the array of possible values
  */
 function book_reviews_true_false() {
 	$result = array(
@@ -414,6 +414,33 @@ function book_reviews_true_false() {
 		),
 		'false' => array(
 			'value' => false,
+			'label' => __( 'Disabled', 'book-review-library' )
+		)
+	);
+	return $result;
+}
+
+/**
+ * Book Review Title Filter
+ * used by the options page
+ * this just lists the possible options for the title filter setting
+ *
+ * @since 1.4.7
+ *
+ * @return $result 		the array of possible values
+ */
+function book_reviews_title_filter() {
+	$result = array(
+		'title' => array(
+			'value' => 'title',
+			'label' => __( 'With the title', 'book-review-library' )
+		),
+		'newline' => array(
+			'value' => 'newline',
+			'label' => __( 'On a new line', 'book-review-library' )
+		),
+		'disabled' => array(
+			'value' => 'disabled',
 			'label' => __( 'Disabled', 'book-review-library' )
 		)
 	);

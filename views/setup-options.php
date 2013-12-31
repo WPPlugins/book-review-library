@@ -249,13 +249,13 @@ function book_reviews_title() {
 			<select name="book_reviews_settings[title-filter]" id="title-filter">
 			<?php
 				$selected = $options['title-filter'];
-				foreach ( book_reviews_true_false() as $option ) {
+				foreach ( book_reviews_title_filter() as $option ) {
 					$label = $option['label'];
 					$value = $option['value'];
 					echo '<option value="' . $value . '" ' . selected( $selected, $value ) . '>' . $label . '</option>';
 				} ?>
 			</select><br />
-			<label class="description" for="book_reviews_settings[title-filter]"><?php _e( 'This disables the "by {Author Name}" link next to the book title. Disable this if getting HTML/formatting issues in your theme.', 'book-review-library' ); ?></label>
+			<label class="description" for="book_reviews_settings[title-filter]"><?php _e( '<strong>With the title</strong> displays the author on the same line as the book title. <strong>On a new line</strong> adds a line break before displaying the author. <strong>Disabled</strong> removes the author from the title entirely.', 'book-review-library' ); ?></label>
 		</td>
 	</tr>
 	<?php
