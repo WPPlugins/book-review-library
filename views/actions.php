@@ -47,9 +47,8 @@
 		// Move metaboxes around
 		add_action( 'add_meta_boxes', array( $this, 'move_meta_boxes' ) );
 
-		// add new meta box
-		if ( (isset($options['awards']) && ($options['awards']  == true)) || (isset($options['stock']) && ($options['stock']  == true)) )
-			add_action( 'add_meta_boxes', array( $this, 'book_reviews_meta_box' ) );
+		// add additional information meta box
+		add_action( 'add_meta_boxes', array( $this, 'book_reviews_meta_box' ) );
 
 		// Register the options
 		add_action( 'admin_init' , array( $this, 'settings_init' ) );
@@ -78,7 +77,8 @@
 		add_action( 'plugins_loaded', array( $this, 'setup_i18n' ) );
 
 		// flush the rewrite rules
-		add_action( 'init', array( $this, 'flush_rewrites' ) );
+		add_action( 'activate-book-review-library.php', array( $this, 'flush_rewrites' ) );
+		add_action( 'deactivate-book-review-library.php', array( $this, 'flush_rewrites' ) );
 
 		// remove the settings menu for librarians
 		add_action ( 'admin_menu', array( $this, 'remove_menu_for_librarians' ) );
