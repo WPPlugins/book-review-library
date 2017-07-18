@@ -1,10 +1,10 @@
 === Book Review Library ===
 Contributors: jazzs3quence
-Donate link: https://www.dwolla.com/hub/jazzsequence
+Donate link: https://paypal.me/jazzsequence
 Tags: book, book review, library, librarian, reading level, custom post type
 Requires at least: 3.6
-Tested up to: 4.6
-Stable tag: 1.4.19
+Tested up to: 4.8
+Stable tag: 1.4.20
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,8 +30,8 @@ This plugin uses the [Genericons icon font](http://genericons.com) in both the d
 
 = Translators! =
 
-New translations site is up at http://translations.jazzsequence.com/book-review-library/
-None of the old accounts work anymore. Please email me at hello at chrisreynolds dot io to be added as a translator.
+New translations site is up at https://chrisreynolds.io/glotpress/projects/book-review-library/
+Please email me at hello at chrisreynolds dot io if you want to be added as a translator.
 
 * **Italian translation** by [tristano-ajmone](http://wordpress.org/support/profile/tristano-ajmone)
 * **Hungarian translation** by [Ignácz József](http://joco1114.dyndns.org/)
@@ -41,12 +41,18 @@ None of the old accounts work anymore. Please email me at hello at chrisreynolds
 * **Spanish translation** by Tierras del Rincon
 * **Persian (Farsi) translation** by [Masoud Allameh](http://www.masoudallameh.com/)
 * **Polish translation** by Rafał Szampera
-* **Catalan translation** by Jordi Ramirez **New in 1.4.10!**
+* **Catalan translation** by Jordi Ramirez
+* **Turkish translation** by Yardımcı Destek Teknolojileri
+* **Dutch translation** by robin ketelaars
 
 
 = About this plugin =
 
-I sat down last year with a librarian and a volunteer at the [Open Classroom charter school library](http://ocslc.org/library/) and asked them what they wanted from the website. The result is this plugin. It was built with a real use-case in mind based on specific feedback I received about things they wanted to share with the school and wider community. If you have questions or suggestions, feel free to [let me know](http://museumthemes.com/book-review-library/youve-got-questions-weve-got-answers/).
+I sat down with a librarian and a volunteer at the [Open Classroom charter school library](http://ocslc.org/library/) and asked them what they wanted from the website. The result is this plugin. It was built with a real use-case in mind based on specific feedback I received about things they wanted to share with the school and wider community. If you have questions or suggestions, feel free to [let me know](http://jazzsequence.com/about/).
+
+== Note ==
+
+This plugin hasn't been in active development for a while. However a major revision/rewrite has been planned for some time. The plugin is stable and works with all versions of WordPress and I'm happy to review/merge pull requests on the [GitHub repo](https://github.com/jazzsequence/book-review-library) or respond to support queries you may have but no new features are planned until after the rewrite is complete.
 
 == Shortcodes & Shortcode Parameters ==
 
@@ -150,10 +156,11 @@ Workaround: If you must have books sorted by author *last name*, you can add the
 = 1.4.19 =
 * This update fixes a bug with WordPress 4.6. All users should upgrade to this version prior to updating WordPress.
 
-= 1.4.7 =
-* 3 new translation strings have been added in this version. Translators, please submit your translations via http://translations.jazzsequence.com/projects/book-review-library
-
 == Changelog ==
+
+= 1.4.20 =
+* minor bugfixes (props [Ashley Gibson](https://github.com/nosegraze))
+* added dutch and turkish translations
 
 = 1.4.19 =
 * more fixes for same issue.
